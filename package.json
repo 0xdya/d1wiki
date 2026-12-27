@@ -1,0 +1,27 @@
+{
+  "name": "d1wiki",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "directories": {
+    "doc": "docs"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/0xdya/d1wiki.git"
+  },
+  "keywords": [],
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/0xdya/d1wiki/issues"
+  },
+  "homepage": "https://github.com/0xdya/d1wiki#readme",
+  "dependencies": {
+    "gray-matter": "^4.0.3",
+    "highlight.js": "^11.13.0",
+    "marked": "^18.4.4"
+  }
+}

@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>wta — d1wiki</title>
+  <title>WTA (Website To App) — d1wiki</title>
   <meta name="author" content="0xdya">
-  <meta http-equiv="Content-Language" content="ar">
-  <link rel="icon" href="../d1logo.png" type="png">
+  <meta name="description" content="أداة تُستخدم في الطرفية، تحول أي موقع إلى تطبيق مستقل على سطح المكتب في لينكس، مع أيقونة قابلة للتخصيص تظهر في قائمة التطبيقات، يدعم كل wm &amp; de.">
+  <meta property="og:title" content="WTA (Website To App) — d1wiki">
+  <meta property="og:description" content="أداة تُستخدم في الطرفية، تحول أي موقع إلى تطبيق مستقل على سطح المكتب في لينكس، مع أيقونة قابلة للتخصيص تظهر في قائمة التطبيقات، يدعم كل wm &amp; de.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../d1logo.png" type="image/png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
   <link rel="stylesheet" href="../css/style.css">
 </head>
-
 <body>
-
   <div class="container">
     <nav class="topbar">
       <div class="topbar-content">
@@ -25,280 +25,184 @@
     </nav>
 
     <main class="content">
-
       <div class="breadcrumb">
         <a href="../">d1wiki</a>
         <span>/</span>
-        wta 
+        <span>WTA (Website To App)</span>
       </div>
 
-      <div style="display: flex; align-items: center;">
-          <h1 class="article-title"> WTA </h1>
-          (اختصار Website To App)
-      </div>
-
-      <p class="article-subtitle">
-        أداة تُستخدم فالطرفية، تحول أي موقع  إلى <strong>تطبيق مستقل</strong> على سطح المكتب في لينكس، مع أيقونة
-        قابلة للتخصيص تظهر في قائمة التطبيقات، 
-        <br>
-        يدعم كل wm & de
-      </p>
-      <ul>
-        <span>النتيجة تكون بهاد الشكل:</span>
-        <img src="../img/image.png" width="100%" alt="">
-      </ul>
-
-      <h2><img width="16" src="../gif/4.gif"> المتطلبات</h2>
-
-      <ul>
-        <li><strong><code>curl</code></strong></li>
-        <li><strong><code>imagemagick</code></strong></li>
-        <li><strong><code>chromium</code></strong>: أو متصفح مبني عليه مثل Brave أو Chrome أو Vivaldi، المهم يدعم <code>--app</code></li>
-      </ul>
-
-      <h3>تثبيت المتطلبات</h3>
-
-      <p>على Arch:</p>
-      <div class="code-block">
-        <div class="code-block-header">
-          <span>bash</span>
-          <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+      <h1 class="article-title">WTA (Website To App)</h1>
+      <p class="article-subtitle">أداة تُستخدم في الطرفية، تحول أي موقع إلى تطبيق مستقل على سطح المكتب في لينكس، مع أيقونة قابلة للتخصيص تظهر في قائمة التطبيقات، يدعم كل wm &amp; de.</p>
+      
+      <nav class="toc" aria-label="محتويات الصفحة">
+        <div class="toc-header">
+          <div class="toc-title">📑 محتويات الصفحة</div>
+          <button type="button" class="toc-toggle-all" id="toc-toggle-all" aria-expanded="true">غلق الفهرس</button>
         </div>
-        <pre><code class="language-bash">sudo pacman -S curl imagemagick chromium</code></pre>
-      </div>
+        <ul class="toc-list" id="toc-list">
+          <li class="toc-item">
+          <details open class="toc-group">
+            <summary><a href="#المتطلبات">المتطلبات</a></summary>
+            <ul class="toc-sublist">
+              <li><a href="#تثبيت-المتطلبات">تثبيت المتطلبات</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="toc-item"><a href="#التثبيت">التثبيت</a></li>
+        <li class="toc-item">
+          <details open class="toc-group">
+            <summary><a href="#الاستخدام">الاستخدام</a></summary>
+            <ul class="toc-sublist">
+              <li><a href="#الوضع-التفاعلي">الوضع التفاعلي</a></li>
+          <li><a href="#الاستخدام-السريع">الاستخدام السريع</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="toc-item"><a href="#أوامر-أخرى">أوامر أخرى</a></li>
+        <li class="toc-item"><a href="#إزالة-الأداة">إزالة الأداة</a></li>
+        </ul>
+      </nav>
 
-      <p>على Fedora:</p>
-      <div class="code-block">
-        <div class="code-block-header">
-          <span>bash</span>
-          <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
-        </div>
-        <pre><code class="language-bash">sudo dnf install curl ImageMagick chromium</code></pre>
-      </div>
+      <article class="markdown-body">
+        <p>سكربت bash بسيط يحوّل أي موقع ويب إلى تطبيق مستقل على سطح مكتب لينكس، مع أيقونة قابلة للتخصيص تظهر في قائمة التطبيقات.</p>
+<h2 id="المتطلبات"><img class="heading-gif" width="18" height="18" src="../gif/4.gif" alt="" aria-hidden="true"> المتطلبات <a class="heading-anchor" href="#المتطلبات" aria-label="رابط القسم">#</a></h2>
+<ul>
+<li>curl</li>
+<li>ImageMagick</li>
+<li>Chromium أو أي متصفح مبني عليه مثل Brave, Vivaldi ... <code>المهم يدعم --app</code></li>
+</ul>
+<h3 id="تثبيت-المتطلبات">تثبيت المتطلبات <a class="heading-anchor" href="#تثبيت-المتطلبات" aria-label="رابط القسم">#</a></h3>
+<p><strong>Arch</strong></p>
 
-      <p>على Debian:</p>
-      <div class="code-block">
-        <div class="code-block-header">
-          <span>bash</span>
-          <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
-        </div>
-        <pre><code class="language-bash">sudo apt install curl imagemagick chromium</code></pre>
-      </div>
+<div class="code-block">
+  <div class="code-block-header">
+    <span>bash</span>
+    <button type="button" class="copy-btn" onclick="copyCode(this)">نسخ</button>
+  </div>
+  <pre><code class="hljs language-bash"><span class="hljs-built_in">sudo</span> pacman <span class="hljs-attr">-S</span> curl imagemagick chromium</code></pre>
+</div>
+<p><strong>Fedora</strong></p>
 
-      <h2><img width="16" src="../gif/4.gif"> التثبيت</h2>
+<div class="code-block">
+  <div class="code-block-header">
+    <span>bash</span>
+    <button type="button" class="copy-btn" onclick="copyCode(this)">نسخ</button>
+  </div>
+  <pre><code class="hljs language-bash"><span class="hljs-built_in">sudo</span> dnf install curl ImageMagick chromium</code></pre>
+</div>
+<p><strong>Debian / Ubuntu</strong></p>
 
-      <div class="code-block">
-        <div class="code-block-header">
-          <span>bash</span>
-          <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
-        </div>
-        <pre><code class="language-bash">git clone https://github.com/0xdya/wta.git
-cd wta
-chmod +x install.sh
+<div class="code-block">
+  <div class="code-block-header">
+    <span>bash</span>
+    <button type="button" class="copy-btn" onclick="copyCode(this)">نسخ</button>
+  </div>
+  <pre><code class="hljs language-bash"><span class="hljs-built_in">sudo</span> apt install curl imagemagick chromium</code></pre>
+</div>
+<h2 id="التثبيت"><img class="heading-gif" width="18" height="18" src="../gif/4.gif" alt="" aria-hidden="true"> التثبيت <a class="heading-anchor" href="#التثبيت" aria-label="رابط القسم">#</a></h2>
+
+<div class="code-block">
+  <div class="code-block-header">
+    <span>bash</span>
+    <button type="button" class="copy-btn" onclick="copyCode(this)">نسخ</button>
+  </div>
+  <pre><code class="hljs language-bash">git <span class="hljs-built_in">clone</span> https://github.com/0xdya/wta.git
+<span class="hljs-built_in">cd</span> wta
+<span class="hljs-built_in">chmod</span> +x install.sh
 ./install.sh</code></pre>
-      </div>
+</div>
+<h2 id="الاستخدام"><img class="heading-gif" width="18" height="18" src="../gif/4.gif" alt="" aria-hidden="true"> الاستخدام <a class="heading-anchor" href="#الاستخدام" aria-label="رابط القسم">#</a></h2>
+<h3 id="الوضع-التفاعلي">الوضع التفاعلي <a class="heading-anchor" href="#الوضع-التفاعلي" aria-label="رابط القسم">#</a></h3>
 
-      <h2 class="title"><img width="16" src="../gif/4.gif">الاستخدام السريع</h2>
+<div class="code-block">
+  <div class="code-block-header">
+    <span>bash</span>
+    <button type="button" class="copy-btn" onclick="copyCode(this)">نسخ</button>
+  </div>
+  <pre><code class="hljs language-bash">wta</code></pre>
+</div>
+<ol>
+<li>اختر المتصفح.
+<img src="https://raw.githubusercontent.com/0xdya/wta/main/img/1.png" alt="اختيار المتصفح"></li>
+<li>اكتب اسم التطبيق.
+<img src="https://raw.githubusercontent.com/0xdya/wta/main/img/2.png" alt="اسم التطبيق"></li>
+<li>اكتب رابط الموقع.
+<img src="https://raw.githubusercontent.com/0xdya/wta/main/img/3.png" alt="رابط الموقع"></li>
+<li>حدّد مسار الأيقونة (اختياري).
+<img src="https://raw.githubusercontent.com/0xdya/wta/main/img/4.png" alt="الأيقونة"></li>
+</ol>
+<h3 id="الاستخدام-السريع">الاستخدام السريع <a class="heading-anchor" href="#الاستخدام-السريع" aria-label="رابط القسم">#</a></h3>
 
-      <h3>الاستخدام الافتراضي</h3>
-      <p>
-        الصيغة: <code>wta اسم_التطبيق رابط_الموقع</code>. إذا لم تحدد أيقونة، السكربت سيجلب
-        <strong>أيقونة الموقع</strong> بنفسه إذا كان ممكنًا.
-      </p>
-      <div class="code-block">
-        <div class="code-block-header">
-          <span>bash</span>
-          <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
-        </div>
-        <pre><code class="language-bash">wta youtube youtube.com</code></pre>
-      </div>
+<div class="code-block">
+  <div class="code-block-header">
+    <span>bash</span>
+    <button type="button" class="copy-btn" onclick="copyCode(this)">نسخ</button>
+  </div>
+  <pre><code class="hljs language-bash">wta AppName URL [icon]</code></pre>
+</div>
+<p>لتحديد المتصفح:</p>
 
-      <h3>الاستخدام مع تخصيص الأيقونة</h3>
-      <p>
-        يمكنك تمرير <strong>رابط صورة</strong> أو <strong>مسارها</strong> على جهازك كمعامل ثالث:
-      </p>
-      <div class="code-block">
-        <div class="code-block-header">
-          <span>bash</span>
-          <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
-        </div>
-        <pre><code class="language-bash">wta ملاحظاتي https://notion.so ~/Pictures/notion.png</code></pre>
-      </div>
-      <div class="code-block">
-        <div class="code-block-header">
-          <span>bash</span>
-          <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
-        </div>
-        <pre><code class="language-bash">wta ملاحظاتي https://tasks.google.com/tasks/ https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Google_Tasks_2021.svg/3840px-Google_Tasks_2021.svg.png</code></pre>
-      </div>
+<div class="code-block">
+  <div class="code-block-header">
+    <span>bash</span>
+    <button type="button" class="copy-btn" onclick="copyCode(this)">نسخ</button>
+  </div>
+  <pre><code class="hljs language-bash">WTA_BROWSER=brave wta AppName URL [icon]</code></pre>
+</div>
+<h2 id="أوامر-أخرى"><img class="heading-gif" width="18" height="18" src="../gif/4.gif" alt="" aria-hidden="true"> أوامر أخرى <a class="heading-anchor" href="#أوامر-أخرى" aria-label="رابط القسم">#</a></h2>
 
-      <h3>الاستخدام مع متصفح آخر</h3>
-      <p>
-        غيّر المتصفح عبر المتغير <code>WTA_BROWSER</code>:
-      </p>
-      <div class="code-block">
-        <div class="code-block-header">
-          <span>bash</span>
-          <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
-        </div>
-        <pre><code class="language-bash">WTA_BROWSER=brave wta github github.com</code></pre>
-      </div>
+<div tabindex="0" role="region" aria-label="جدول" class="table-wrapper">
+  <table>
+    <thead><tr><th>الأمر</th><th>الوظيفة</th></tr></thead>
+    <tbody><tr><td data-label="الأمر"><code>wta -l</code></td><td data-label="الوظيفة">عرض التطبيقات التي أنشأتها</td></tr><tr><td data-label="الأمر"><code>wta -u</code></td><td data-label="الوظيفة">تحديث الأداة</td></tr><tr><td data-label="الأمر"><code>wta -r youtube</code></td><td data-label="الوظيفة">حذف تطبيق محدد</td></tr></tbody>
+  </table>
+</div>
+<h2 id="إزالة-الأداة"><img class="heading-gif" width="18" height="18" src="../gif/4.gif" alt="" aria-hidden="true"> إزالة الأداة <a class="heading-anchor" href="#إزالة-الأداة" aria-label="رابط القسم">#</a></h2>
 
+<div class="code-block">
+  <div class="code-block-header">
+    <span>bash</span>
+    <button type="button" class="copy-btn" onclick="copyCode(this)">نسخ</button>
+  </div>
+  <pre><code class="hljs language-bash">./uninstall.sh</code></pre>
+</div>
+<blockquote><p>احذف تطبيقاتك أولًا بـ <code>wta -r</code> قبل إزالة الأداة.</p>
+</blockquote>
 
-      <h2>الحذف</h2>
+      </article>
 
-      <h3>حذف تطبيق</h3>
-      <div class="code-block">
-        <div class="code-block-header">
-          <span>bash</span>
-          <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
-        </div>
-        <pre><code class="language-bash">wta -r youtube</code></pre>
-      </div>
-
-      <h3>حذف المشروع كامل</h3>
-      <div class="code-block">
-        <div class="code-block-header">
-          <span>bash</span>
-          <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
-        </div>
-        <pre><code class="language-bash">./uninstall.sh</code></pre>
-      </div>
-
-      <h2>ملاحظات</h2>
-      <ul>
-        <li><strong>الأمر الأول يحذف تطبيقًا أنشأته، والثاني يزيل الأداة نفسها.</strong></li>
-        <li><strong>احذف تطبيقاتك أولًا</strong> قبل إزالة الأداة، لأنك بعدها لن تستطيع استخدام <code>wta -r</code>.</li>
-        <li><strong>أي متصفح يدعم <code>--app</code></strong> يصلح: Chromium، Brave، Chrome، Vivaldi.</li>
-      </ul>
-
-      <h2><img width="16" src="../gif/4.gif">أسئلة شائعة</h2>
-
-      <h3>هل يشتغل على ويندوز أو ماك ؟</h3>
-      <p>
-        لا، المشروع مخصص للينكس فقط.
-      </p>
-
-      <h3>هل يشترط اكتب https قبل الموقع ؟</h3>
-      <p>
-        لا ليس شرط، سواء كتبت youtube.com أو https://youtube.com/ كلاهما يعمل.
-      </p>
-
-
-
+      
       <footer class="wf">
         <div class="wf-main">
-
-          <div class="wf-text">
-            <p class="wf-desc">
-              المحتوى العربي التقني نادر، وكل مشروع مفتوح المصدر بالعربية يستحق الدعم.
-              إذا أفادك السكربت أو أردت تشجيع هذا النوع من المشاريع،
-              <a href="https://github.com/0xdya/wta"><strong>ضع نجمة على المستودع.</strong></a>
-            </p>
-            <div class="wf-group">
-              <p class="wf-group-label">المجتمع</p>
-              <div class="wf-btns">
-
-                <a href="./community" class="wf-btn">
-                  <svg viewBox="0 0 16 16" fill="currentColor">
-                    <path d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1H7Zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm-5.784 6A2.238 2.238 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.325 6.325 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1h4.216ZM4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/>
-                  </svg>
-                  صفحة التعليقات & الابلاغات ...
-                </a>
-              </div>
-            </div>
+          <div>
+            <div class="wf-label">wta</div>
+            <p class="wf-desc">المحتوى العربي التقني نادر، وكل مشروع مفتوح المصدر بالعربية يستحق الدعم. إذا أفادك السكربت أو أردت تشجيع هذا النوع من المشاريع، <strong>ضع نجمة على المستودع.</strong></p>
           </div>
           <div class="wf-links">
-
             <div class="wf-group">
-              <p class="wf-group-label">المستودع</p>
+              <p class="wf-group-label">المشروع</p>
               <div class="wf-btns">
-                <a href="https://github.com/0xdya/wta" class="wf-btn wf-btn-star">
-                  <svg viewBox="0 0 16 16" fill="currentColor">
-                    <path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/>
-                  </svg>
-                  أعطِ نجمة
-                </a>
-                <a href="https://github.com/0xdya/wta/fork" class="wf-btn">
-                  <svg viewBox="0 0 16 16" fill="currentColor">
-                    <path d="M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z"/>
-                  </svg>
-                  fork
-                </a>
-                <a href="https://github.com/0xdya/wta" class="wf-btn">
-                  <svg viewBox="0 0 16 16" fill="currentColor">
-                    <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
-                  </svg>
-                  الكود المصدري
-                </a>
+                <a href="https://github.com/0xdya/wta" target="_blank" rel="noopener" class="wf-btn wf-btn-star">★ نجمة على GitHub</a>
+                       <a href="https://github.com/0xdya/wta" target="_blank" rel="noopener" class="wf-btn">الكود المصدري</a>
+                <a href="../" class="wf-btn">كل المقالات</a>
               </div>
             </div>
-
+            
           </div>
         </div>
-
         <div class="wf-bottom">
           <span class="wf-credit">
-            صُنع بواسطة <a href="https://0xdya.vercel.app">@ضياء‌الدين</a>
+            صُنع بواسطة <a href="https://0xdya.vercel.app" target="_blank" rel="noopener">@ضياء‌الدين</a>
           </span>
-          <button class="wf-btn wf-theme" id="theme-toggle" onclick="toggleTheme()">
+          <button type="button" class="wf-btn wf-theme" id="theme-toggle">
             ◐ تغيير الثيم
           </button>
         </div>
       </footer>
-
     </main>
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-  <script>hljs.highlightAll();</script>
+  </div>
 
   <script src="../js/script.js"></script>
-  <script>
-    function copyCode(btn) {
-      const pre = btn.closest('.code-block').querySelector('pre code');
-      navigator.clipboard.writeText(pre.innerText).then(() => {
-        btn.textContent = '✓ تم';
-        btn.classList.add('copied');
-        setTimeout(() => { btn.textContent = 'نسخ'; btn.classList.remove('copied'); }, 1800);
-      });
-    }
-
-    const ICONS = {
-      star: `<svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>`,
-      fork: `<svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z"/></svg>`,
-    };
-
-    const LANG_COLORS = {
-      JavaScript: '#f1e05a', TypeScript: '#3178c6', Python: '#3572A5',
-      Shell: '#89e051', Bash: '#89e051', CSS: '#563d7c', HTML: '#e34c26',
-    };
-    function langColor(l) { return LANG_COLORS[l] || '#8b8b8b'; }
-
-    async function loadGHMeta() {
-      try {
-        const res = await fetch('https://api.github.com/repos/0xdya/wta', {
-          headers: { 'Accept': 'application/vnd.github+json' }
-        });
-        if (!res.ok) throw new Error();
-        const d = await res.json();
-        const meta = document.getElementById('gh-meta');
-        meta.innerHTML = `
-      <span>${ICONS.star} ${d.stargazers_count}</span>
-      <span>${ICONS.fork} ${d.forks_count}</span>
-      ${d.language ? `<span><span class="lang-dot" style="background:${langColor(d.language)}"></span>${d.language}</span>` : ''}
-      <a class="gh-link" href="https://github.com/0xdya/wta" target="_blank">
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-        GitHub
-      </a>
-    `;
-      } catch {
-        document.getElementById('gh-meta').innerHTML =
-          `<a class="gh-link" href="https://github.com/0xdya/wta" target="_blank">GitHub</a>`;
-      }
-    }
-
-    loadGHMeta();
-  </script>
+  <script>loadGHMeta("0xdya/wta");</script>
 </body>
-
 </html>

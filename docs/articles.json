@@ -1,0 +1,86 @@
+[
+  {
+    "slug": "wta",
+    "title": "WTA (Website To App)",
+    "description": "أداة تُستخدم في الطرفية، تحول أي موقع إلى تطبيق مستقل على سطح المكتب في لينكس، مع أيقونة قابلة للتخصيص تظهر في قائمة التطبيقات، يدعم كل wm & de.",
+    "repo": "0xdya/wta",
+    "showContributors": true,
+    "lang": "ar",
+    "dir": "rtl",
+    "date": "2026-12-27T23:25:08.604Z",
+    "order": 999,
+    "tags": [
+      "bash",
+      "linux",
+      "desktop"
+    ],
+    "icon": "4.gif",
+    "npm": "",
+    "jsdelivr": "",
+    "footerAbout": "المحتوى العربي التقني نادر، وكل مشروع مفتوح المصدر بالعربية يستحق الدعم. إذا أفادك السكربت أو أردت تشجيع هذا النوع من المشاريع، <strong>ضع نجمة على المستودع.</strong>",
+    "toc": true
+  },
+  {
+    "slug": "hnt",
+    "title": "HNT",
+    "description": "سكربت bash بسيط للتحكم في درجات الإضاءة الليلية على هايبرلاند (Hyprland) مع دعم كامل للغة العربية. و HNT هي اختصار لـ Hyprland Nightlight Toggle.",
+    "repo": "0xdya/HNT",
+    "showContributors": false,
+    "lang": "ar",
+    "dir": "rtl",
+    "date": "2026-12-27T23:21:07.133Z",
+    "order": 999,
+    "tags": [
+      "bash",
+      "hyprland",
+      "linux"
+    ],
+    "icon": "4.gif",
+    "npm": "",
+    "jsdelivr": "",
+    "footerAbout": "المحتوى العربي التقني نادر، وكل مشروع مفتوح المصدر بالعربية يستحق الدعم. إذا أفادك السكربت أو أردت تشجيع هذا النوع من المشاريع، <strong>ضع نجمة على المستودع.</strong>",
+    "toc": true
+  },
+  {
+    "slug": "fastpush",
+    "title": "fastpush",
+    "description": "سكربت Bash واحد وبسيط يختصر add وcommit وpush بدون تكرار.",
+    "repo": "0xdya/fastpush",
+    "showContributors": false,
+    "lang": "ar",
+    "dir": "rtl",
+    "date": "2026-12-27T23:21:07.128Z",
+    "order": 999,
+    "tags": [
+      "bash",
+      "git",
+      "cli"
+    ],
+    "icon": "4.gif",
+    "npm": "",
+    "jsdelivr": "",
+    "footerAbout": "المحتوى العربي التقني نادر، وكل مشروع مفتوح المصدر بالعربية يستحق الدعم. إذا أفادك السكربت أو أردت تشجيع هذا النوع من المشاريع، <strong>ضع نجمة على المستودع.</strong>",
+    "toc": true
+  },
+  {
+    "slug": "time-ar",
+    "title": "time-ar",
+    "description": "أول مكتبة npm/cdn عربية مفتوحة المصدر بالشراكة مع الباشمهندس @محمود لعرض كم مضى وتبقى من الزمن مع التركيز على سلامة اللغة والنحو، مع الإمكانية الكاملة في التخصيص والتعديل.",
+    "repo": "0xdya/timeAr",
+    "showContributors": true,
+    "lang": "ar",
+    "dir": "rtl",
+    "date": "2026-12-27T23:10:21.588Z",
+    "order": 999,
+    "tags": [
+      "npm",
+      "typescript",
+      "arabic"
+    ],
+    "icon": "4.gif",
+    "npm": "https://www.npmjs.com/package/time-ar/",
+    "jsdelivr": "https://www.jsdelivr.com/package/npm/time-ar",
+    "footerAbout": "المحتوى العربي التقني نادر، وكل مشروع مفتوح المصدر بالعربية يستحق الدعم. إذا أفادك السكربت أو أردت تشجيع هذا النوع من المشاريع، <strong>ضع نجمة على المستودع.</strong>",
+    "toc": true
+  }
+]

@@ -1,268 +1,143 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>fastpush — d1wiki</title>
-<meta name="author" content="0xdya">
-<meta http-equiv="Content-Language" content="ar">
-<link rel="icon" href="../d1logo.png" type="png">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
-<link rel="stylesheet" href="../css/style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>fastpush — d1wiki</title>
+  <meta name="author" content="0xdya">
+  <meta name="description" content="سكربت Bash واحد وبسيط يختصر add وcommit وpush بدون تكرار.">
+  <meta property="og:title" content="fastpush — d1wiki">
+  <meta property="og:description" content="سكربت Bash واحد وبسيط يختصر add وcommit وpush بدون تكرار.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../d1logo.png" type="image/png">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
+  <link rel="stylesheet" href="../css/style.css">
 </head>
 <body>
-
-<div class="container">
-
-  <nav class="topbar">
-    <div class="topbar-content">
-    <a href="../" class="topbar-brand">d1wiki</a>
-    <div class="gh-meta" id="gh-meta">
-      <div class="gh-loading-bar"></div>
-    </div>
-    </div>
-  </nav>
-
-
-  <main class="content">
-
-    <div class="breadcrumb">
-      <a href="../">d1wiki</a>
-      <span>/</span>
-      fastpush
-    </div>
-
-    <h1 class="article-title">fastpush</h1>
-    <p class="article-subtitle">سكربت Bash واحد وبسيط يختصر  add وcommit وpush بدون تكرار.</p>
-
-    <hr class="divider">
-<!--
-    <div class="ascii-block">
-      <div class="ascii-block-header">
-        <span class="dot dot-r"></span>
-        <span class="dot dot-y"></span>
-        <span class="dot dot-g"></span>
-      </div>
-     <pre><code>███████╗ █████╗ ███████╗████████╗     ██████╗ ██╗   ██╗███████╗██╗  ██╗
-██╔════╝██╔══██╗██╔════╝╚══██╔══╝     ██╔══██╗██║   ██║██╔════╝██║  ██║
-█████╗  ███████║███████╗   ██║        ██████╔╝██║   ██║███████╗███████║
-██╔══╝  ██╔══██║╚════██║   ██║        ██╔═══╝ ██║   ██║╚════██║██╔══██║
-██║     ██║  ██║███████║   ██║ by     ██║     ╚██████╔╝███████║██║  ██║
-╚═╝     ╚═╝  ╚═╝╚══════╝   ╚═╝ @0xdya ╚═╝      ╚═════╝ ╚══════╝╚═╝  ╚═╝                      </code></pre>        
-</div>
-    -->
-    <h2>المشكلة</h2>
-    <p>
-      كل مرة تريد رفع تغييرات إلى GitHub تكتب نفس الثلاثة أوامر: <code>git add .</code> ثم <code>git commit -m "..."</code> ثم <code>git push</code>.
-      مع الوقت هذا مرهق ومضيعة للتركيز. fastpush يدمجها في خطوة واحدة، ويتعامل أيضاً مع الـ repos الجديدة التي لم تُربط بعد بـ GitHub.
-    </p>
-
-    <h2>التثبيت</h2>
-
-    <p>حمّل السكربت وأعطه صلاحية التنفيذ، ثم انقله لمكان في الـ PATH:</p>
-
-    <div class="code-block">
-      <div class="code-block-header">
-        <span>bash</span>
-        <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
-      </div>
-      <pre><code class="language-bash">curl -o fastpush.sh https://raw.githubusercontent.com/0xdya/fastpush/main/fastpush.sh
-chmod +x fastpush.sh
-sudo mv fastpush.sh /your-path/</code></pre>
-    </div>
-
-    <p>بعد هذا يصبح <code>fastpush</code> أمراً متاحاً من أي مجلد في الجهاز.</p>
-
-    <div class="note">
-      السكربت يتطلب وجود <code>git</code> و<code>node</code> و<code>npm</code> مثبتين مسبقاً، وإلا سيوقفك ويطلب منك تثبيت ما ينقصك.
-    </div>
-
-    <hr class="divider">
-
-    <h2>الاستخدام</h2>
-
-    <p>شغّل السكربت من داخل مجلد مشروعك:</p>
-
-    <div class="code-block">
-      <div class="code-block-header">
-        <span>bash</span>
-        <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
-      </div>
-      <pre><code class="language-bash">./fastpush.sh</code></pre>
-    </div>
-
-    <p>السكربت يمر بالخطوات التالية تلقائياً:</p>
-
-    <ol class="steps">
-      <li>يتحقق أن <code>git</code> و<code>node</code> و<code>npm</code> مثبتة.</li>
-      <li>إذا لم يكن المجلد repo بعد، ينفّذ <code>git init</code> ويطلب منك <code>username/repo</code> واسم الـ branch.</li>
-      <li>ينفّذ <code>git add .</code> لإضافة كل التغييرات.</li>
-      <li>يطلب منك رسالة الـ commit.</li>
-      <li>يرفع التغييرات بـ <code>--force</code> إلى الـ branch الحالي.</li>
-    </ol>
-
-    <div class="note warn">
-      السكربت يستخدم <code>--force push</code> دائماً. هذا مناسب للمشاريع الشخصية، لكن تجنب استخدامه على repos مشتركة مع فريق لأنه يمكن أن يحذف commits لأشخاص آخرين.
-    </div>
-
-    <hr class="divider">
-
-    <h2>لماذا fastpush؟</h2>
-    <ul>
-      <li><strong>سرعة:</strong> أمر واحد بدل ثلاثة — يوفّر الوقت والتشتت.</li>
-      <li><strong>يتعامل مع repos جديدة:</strong> لا حاجة لتهيئة الـ remote يدوياً، السكربت يفعلها إن لم تكن موجودة.</li>
-      <li><strong>لا تبعيات:</strong> Bash خالص، يعمل على أي Linux أو macOS.</li>
-      <li><strong>مفتوح المصدر:</strong> الكود قصير ومقروء، يمكنك تعديله كيفما تشاء.</li>
-    </ul>
-
-    <hr class="divider">
-
-    <footer class="wf">
-      <div class="wf-main">
-    
-        <div class="wf-text">
-          <!-- <p class="wf-label">لماذا الدعم؟</p> -->
-          <p class="wf-desc">
-            المحتوى العربي التقني نادر، وكل مشروع مفتوح المصدر بالعربية يستحق الدعم.
-            إذا أفادك السكربت أو أردت تشجيع هذا النوع من المشاريع،
-            <a href="https://github.com/0xdya/fastpush"><strong>ضع نجمة على المستودع.</strong></a>
-          </p>
-        </div>
-        <div class="wf-links">
-          
-          <div class="wf-group">
-            <p class="wf-group-label">المجتمع</p>
-            <div class="wf-btns">
-     
-              <a href="./community" class="wf-btn">
-                <svg viewBox="0 0 16 16" fill="currentColor">
-                  <path d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1H7Zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm-5.784 6A2.238 2.238 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.325 6.325 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1h4.216ZM4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/>
-                </svg>
-                صفحة التعليقات & الابلاغات ...
-              </a>
-            </div>
-          </div>
-          <div class="wf-group">
-            <p class="wf-group-label">المستودع</p>
-            <div class="wf-btns">
-              <a href="https://github.com/0xdya/fastpush" class="wf-btn wf-btn-star">
-                <svg viewBox="0 0 16 16" fill="currentColor">
-                  <path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/>
-                </svg>
-                أعطِ نجمة
-              </a>
-              <a href="https://github.com/0xdya/fastpush/fork" class="wf-btn">
-                <svg viewBox="0 0 16 16" fill="currentColor">
-                  <path d="M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z"/>
-                </svg>
-                fork
-              </a>
-              <a href="https://github.com/0xdya/fastpush" class="wf-btn">
-                <svg viewBox="0 0 16 16" fill="currentColor">
-                  <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
-                </svg>
-                الكود المصدري
-              </a>
-            </div>
-          </div>
-
-    
+  <div class="container">
+    <nav class="topbar">
+      <div class="topbar-content">
+        <a href="../" class="topbar-brand">d1wiki</a>
+        <div class="gh-meta" id="gh-meta">
+          <div class="gh-loading-bar"></div>
         </div>
       </div>
-    
-      <div class="wf-bottom">
-        <span class="wf-credit">
-          صُنع بواسطة <a href="https://0xdya.vercel.app">@ضياء‌الدين</a>
-        </span>
-        <button class="wf-btn wf-theme" id="theme-toggle" onclick="toggleTheme()">
-          ◐ تغيير الثيم
-        </button>
+    </nav>
+
+    <main class="content">
+      <div class="breadcrumb">
+        <a href="../">d1wiki</a>
+        <span>/</span>
+        <span>fastpush</span>
       </div>
-    </footer>
-    <!-- <div class="giscus-wrapper">
-      <div class="giscus"></div>
-  </div> -->
-  </main>
+
+      <h1 class="article-title">fastpush</h1>
+      <p class="article-subtitle">سكربت Bash واحد وبسيط يختصر add وcommit وpush بدون تكرار.</p>
+      
+      <nav class="toc" aria-label="محتويات الصفحة">
+        <div class="toc-header">
+          <div class="toc-title">📑 محتويات الصفحة</div>
+          <button type="button" class="toc-toggle-all" id="toc-toggle-all" aria-expanded="true">غلق الفهرس</button>
+        </div>
+        <ul class="toc-list" id="toc-list">
+          <li class="toc-item"><a href="#المشكلة">المشكلة</a></li>
+        <li class="toc-item"><a href="#التثبيت">التثبيت</a></li>
+        <li class="toc-item"><a href="#الاستخدام">الاستخدام</a></li>
+        <li class="toc-item"><a href="#لماذا-fastpush">لماذا fastpush؟</a></li>
+        </ul>
+      </nav>
+
+      <article class="markdown-body">
+        <h2 id="المشكلة"><img class="heading-gif" width="18" height="18" src="../gif/4.gif" alt="" aria-hidden="true"> المشكلة <a class="heading-anchor" href="#المشكلة" aria-label="رابط القسم">#</a></h2>
+<p>كل مرة تريد رفع تغييرات إلى GitHub تكتب نفس الثلاثة أوامر: <code>git add .</code> ثم <code>git commit -m &quot;...&quot;</code> ثم <code>git push</code>.
+مع الوقت هذا مرهق ومضيعة للتركيز. fastpush يدمجها في خطوة واحدة، ويتعامل أيضًا مع الـ repos الجديدة التي لم تُربط بعد بـ GitHub.</p>
+<h2 id="التثبيت"><img class="heading-gif" width="18" height="18" src="../gif/4.gif" alt="" aria-hidden="true"> التثبيت <a class="heading-anchor" href="#التثبيت" aria-label="رابط القسم">#</a></h2>
+<p>حمّل السكربت وأعطه صلاحية التنفيذ، ثم انقله لمكان في الـ PATH:</p>
+
+<div class="code-block">
+  <div class="code-block-header">
+    <span>bash</span>
+    <button type="button" class="copy-btn" onclick="copyCode(this)">نسخ</button>
+  </div>
+  <pre><code class="hljs language-bash">curl <span class="hljs-attr">-o</span> fastpush.sh https://raw.githubusercontent.com/0xdya/fastpush/main/fastpush.sh
+<span class="hljs-built_in">chmod</span> +x fastpush.sh
+<span class="hljs-built_in">sudo</span> <span class="hljs-built_in">mv</span> fastpush.sh /your-path/</code></pre>
 </div>
-<!-- <script>
-  (function() {
-    const container = document.querySelector('.giscus');
-    if (!container) return;
+<p>بعد هذا يصبح <code>fastpush</code> أمرًا متاحًا من أي مجلد في الجهاز.</p>
 
-    container.innerHTML = '';
+<div class="note note-purple">
+  <div class="note-title">ملاحظة</div>
+  <div class="note-content"><p>السكربت يتطلب وجود <code>git</code> و<code>node</code> و<code>npm</code> مثبتين مسبقًا، وإلا سيوقفك ويطلب منك تثبيت ما ينقصك.</p>
+</div>
+</div>
+<hr>
+<h2 id="الاستخدام"><img class="heading-gif" width="18" height="18" src="../gif/4.gif" alt="" aria-hidden="true"> الاستخدام <a class="heading-anchor" href="#الاستخدام" aria-label="رابط القسم">#</a></h2>
+<p>شغّل السكربت من داخل مجلد مشروعك:</p>
 
-    const script = document.createElement('script');
-    script.src = "https://giscus.app/client.js";
-    script.setAttribute('data-repo', "0xdya/d1wiki");
-    script.setAttribute('data-repo-id', "R_kgDOPqo2eQ");
-    script.setAttribute('data-category', "General");
-    script.setAttribute('data-category-id', "DIC_kwDOPqo2ec4C7AlB");
-    
-    script.setAttribute('data-mapping', "pathname");
-    
-    script.setAttribute('data-strict', "1");
-    script.setAttribute('data-reactions-enabled', "0");
-    script.setAttribute('data-emit-metadata', "0");
-    script.setAttribute('data-input-position', "bottom");
-    
-    script.setAttribute('data-theme', "https://0xdya.github.io/d1wiki/css/giscus-theme.css");
-    
-    script.setAttribute('data-lang', "ar");
-    script.setAttribute('crossorigin', "anonymous");
-    script.async = true;
+<div class="code-block">
+  <div class="code-block-header">
+    <span>bash</span>
+    <button type="button" class="copy-btn" onclick="copyCode(this)">نسخ</button>
+  </div>
+  <pre><code class="hljs language-bash">./fastpush.sh</code></pre>
+</div>
+<p>السكربت يمر بالخطوات التالية تلقائيًا:</p>
+<ol>
+<li>يتحقق أن <code>git</code> و<code>node</code> و<code>npm</code> مثبتة.</li>
+<li>إذا لم يكن المجلد repo بعد، ينفّذ <code>git init</code> ويطلب منك <code>username/repo</code> واسم الـ branch.</li>
+<li>ينفّذ <code>git add .</code> لإضافة كل التغييرات.</li>
+<li>يطلب منك رسالة الـ commit.</li>
+<li>يرفع التغييرات بـ <code>--force</code> إلى الـ branch الحالي.</li>
+</ol>
 
-    container.appendChild(script);
-  })();
-</script> -->
-<script src="../js/script.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-<script>hljs.highlightAll();</script>
+<div class="note note-yellow">
+  <div class="note-title">تحذير</div>
+  <div class="note-content"><p>السكربت يستخدم <code>--force push</code> دائمًا. هذا مناسب للمشاريع الشخصية، لكن تجنب استخدامه على repos مشتركة مع فريق لأنه يمكن أن يحذف commits لأشخاص آخرين.</p>
+</div>
+</div>
+<hr>
+<h2 id="لماذا-fastpush"><img class="heading-gif" width="18" height="18" src="../gif/4.gif" alt="" aria-hidden="true"> لماذا fastpush؟ <a class="heading-anchor" href="#لماذا-fastpush" aria-label="رابط القسم">#</a></h2>
+<ul>
+<li><strong>سرعة:</strong> أمر واحد بدل ثلاثة — يوفّر الوقت والتشتت.</li>
+<li><strong>يتعامل مع repos جديدة:</strong> لا حاجة لتهيئة الـ remote يدويًا، السكربت يفعلها إن لم تكن موجودة.</li>
+<li><strong>لا تبعيات:</strong> Bash خالص، يعمل على أي Linux أو macOS.</li>
+<li><strong>مفتوح المصدر:</strong> الكود قصير ومقروء، يمكنك تعديله كيفما تشاء.</li>
+</ul>
 
-<script>
-function copyCode(btn) {
-  const pre = btn.closest('.code-block').querySelector('pre code');
-  navigator.clipboard.writeText(pre.innerText).then(() => {
-    btn.textContent = '✓ تم';
-    btn.classList.add('copied');
-    setTimeout(() => { btn.textContent = 'نسخ'; btn.classList.remove('copied'); }, 1800);
-  });
-}
+      </article>
 
-const ICONS = {
-  star: `<svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>`,
-  fork: `<svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z"/></svg>`,
-};
+      
+      <footer class="wf">
+        <div class="wf-main">
+          <div>
+            <div class="wf-label">fastpush</div>
+            <p class="wf-desc">المحتوى العربي التقني نادر، وكل مشروع مفتوح المصدر بالعربية يستحق الدعم. إذا أفادك السكربت أو أردت تشجيع هذا النوع من المشاريع، <strong>ضع نجمة على المستودع.</strong></p>
+          </div>
+          <div class="wf-links">
+            <div class="wf-group">
+              <p class="wf-group-label">المشروع</p>
+              <div class="wf-btns">
+                <a href="https://github.com/0xdya/fastpush" target="_blank" rel="noopener" class="wf-btn wf-btn-star">★ نجمة على GitHub</a>
+                       <a href="https://github.com/0xdya/fastpush" target="_blank" rel="noopener" class="wf-btn">الكود المصدري</a>
+                <a href="../" class="wf-btn">كل المقالات</a>
+              </div>
+            </div>
+            
+          </div>
+        </div>
+        <div class="wf-bottom">
+          <span class="wf-credit">
+            صُنع بواسطة <a href="https://0xdya.vercel.app" target="_blank" rel="noopener">@ضياء‌الدين</a>
+          </span>
+          <button type="button" class="wf-btn wf-theme" id="theme-toggle">
+            ◐ تغيير الثيم
+          </button>
+        </div>
+      </footer>
+    </main>
+  </div>
 
-const LANG_COLORS = {
-  JavaScript:'#f1e05a', TypeScript:'#3178c6', Python:'#3572A5',
-  Shell:'#89e051', Bash:'#89e051', CSS:'#563d7c', HTML:'#e34c26',
-};
-function langColor(l) { return LANG_COLORS[l] || '#8b8b8b'; }
-
-async function loadGHMeta() {
-  try {
-    const res = await fetch('https://api.github.com/repos/0xdya/fastpush', {
-      headers: { 'Accept': 'application/vnd.github+json' }
-    });
-    if (!res.ok) throw new Error();
-    const d = await res.json();
-    const meta = document.getElementById('gh-meta');
-    meta.innerHTML = `
-      <span>${ICONS.star} ${d.stargazers_count}</span>
-      <span>${ICONS.fork} ${d.forks_count}</span>
-      ${d.language ? `<span><span class="lang-dot" style="background:${langColor(d.language)}"></span>${d.language}</span>` : ''}
-      <a class="gh-link" href="https://github.com/0xdya/fastpush" target="_blank">
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-        GitHub
-      </a>
-    `;
-  } catch {
-    document.getElementById('gh-meta').innerHTML =
-      `<a class="gh-link" href="https://github.com/0xdya/fastpush" target="_blank">GitHub</a>`;
-  }
-}
-
-loadGHMeta();
-</script>
+  <script src="../js/script.js"></script>
+  <script>loadGHMeta("0xdya/fastpush");</script>
 </body>
 </html>

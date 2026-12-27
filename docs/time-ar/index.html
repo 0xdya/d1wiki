@@ -1,19 +1,19 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
-
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>time-ar — d1wiki</title>
   <meta name="author" content="0xdya">
-  <meta http-equiv="Content-Language" content="ar">
-  <link rel="icon" href="../d1logo.png" type="png">
+  <meta name="description" content="أول مكتبة npm/cdn عربية مفتوحة المصدر بالشراكة مع الباشمهندس @محمود لعرض كم مضى وتبقى من الزمن مع التركيز على سلامة اللغة والنحو، مع الإمكانية الكاملة في التخصيص والتعديل.">
+  <meta property="og:title" content="time-ar — d1wiki">
+  <meta property="og:description" content="أول مكتبة npm/cdn عربية مفتوحة المصدر بالشراكة مع الباشمهندس @محمود لعرض كم مضى وتبقى من الزمن مع التركيز على سلامة اللغة والنحو، مع الإمكانية الكاملة في التخصيص والتعديل.">
+  <meta property="og:type" content="article">
+  <link rel="icon" href="../d1logo.png" type="image/png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/github-dark.min.css">
   <link rel="stylesheet" href="../css/style.css">
 </head>
-
 <body>
-
   <div class="container">
     <nav class="topbar">
       <div class="topbar-content">
@@ -25,549 +25,308 @@
     </nav>
 
     <main class="content">
-
       <div class="breadcrumb">
         <a href="../">d1wiki</a>
         <span>/</span>
-        time-ar
+        <span>time-ar</span>
       </div>
 
-      <h1 class="article-title"> time-ar</h1>
-
-      <p class="article-subtitle">
-        أول مكتبة npm/cdn عربية مفتوحة المصدر بالشراكة مع الباشمهندس <a href="http://github.com/mahmoudplay/"
-          dir="">@محمود</a> لعرض كم مضى & تبقى من الزمن مع التركيز على سلامة اللغة والنحو، مع الامكانية الكاملة فالتخصيص
-        والتعديل.
-        <!-- <br>
-      +
-      تدعم المكتبة تحديد المنطقة الزمنية الافتراضية مع امكانية التخصيص. -->
-      </p>
-      <ul>
-        <span>النتيجة تكون هكذا:</span>
-        <li><strong>منذ ساعتين</strong></li>
-        <li><strong>بعد 3 أيام</strong></li>
-        <li><strong>الآن</strong></li>
-      </ul>
-
-      <h2><img width="16" src="../gif/4.gif"> التثبيت</h2>
-
-      <p>باستخدام CDN ( للمواقع الثابتة ):</p>
-      <div class="code-block">
-        <div class="code-block-header">
-          <span>html</span>
-          <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
-        </div>
-        <pre><code class="language-html">&lt;script src="https://cdn.jsdelivr.net/gh/0xdya/timeAr@cdn/dist/script.js"&gt;&lt;/script&gt;</code></pre>
-      </div>
-
-
-      <p>باستخدام npm:</p>
-      <div class="code-block">
-        <div class="code-block-header">
-          <span>bash</span>
-          <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
-        </div>
-        <pre><code class="language-bash">npm i time-ar</code></pre>
-      </div>
-
-      <p>باستخدام pnpm:</p>
-      <div class="code-block">
-        <div class="code-block-header">
-          <span>bash</span>
-          <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
-        </div>
-        <pre><code class="language-bash">pnpm add time-ar</code></pre>
-      </div>
-
-      <p>باستخدام yarn:</p>
-      <div class="code-block">
-        <div class="code-block-header">
-          <span>bash</span>
-          <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
-        </div>
-        <pre><code class="language-bash">yarn add time-ar</code></pre>
-      </div>
-
+      <h1 class="article-title">time-ar</h1>
+      <p class="article-subtitle">أول مكتبة npm/cdn عربية مفتوحة المصدر بالشراكة مع الباشمهندس @محمود لعرض كم مضى وتبقى من الزمن مع التركيز على سلامة اللغة والنحو، مع الإمكانية الكاملة في التخصيص والتعديل.</p>
       
-
-      <h2 class="title"><img width="16" src="../gif/4.gif">الاستخدام السريع</h2>
-
-      <h3> نسخة الـ CDN</h3>
-      <p>
-        تتميز بخاصية <strong>التشغيل التلقائي</strong>؛ حيث تبحث المكتبة فور تحميلها عن العناصر التي تحمل كلاس <code
-          style="display: inline-block;" dir="ltr">.time-ar</code>أو سمة <code>data-date</code> وتقوم بتحديثها كل 30
-        ثانية تلقائياً.
-      </p>
-
-
-      <h4>مثال (HTMl)</h4>
-      <div class="code-block">
-        <div class="code-block-header">
-          <span>html</span>
-          <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
+      <nav class="toc" aria-label="محتويات الصفحة">
+        <div class="toc-header">
+          <div class="toc-title">📑 محتويات الصفحة</div>
+          <button type="button" class="toc-toggle-all" id="toc-toggle-all" aria-expanded="true">غلق الفهرس</button>
         </div>
-        <pre><code class="language-html">&lt;span class="time-ar" data-date="2026-03-21T14:30:15"&gt;سيتم التحديث هنا&lt;/span&gt;
-        
-&lt;!-- يمكنك أيضًا استخدام الطريقة المختصرة وتعطي نفس النتيجة --&gt
-&lt;span class="time-ar"&gt;2026-03-21T14:30:15&lt;/span&gt;</code></pre>
-      </div>
-
-      <h3> نسخة الـ npm</h3>
-
-      <h4>مثال TypeScript & JavaScript</h4>
-      <div class="code-block">
-        <div class="code-block-header">
-          <span>typescript</span>
-          <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
-        </div>
-        <pre><code class="language-typescript">import timeAr from "time-ar";
-
-const t = timeAr();
-const out = t.getTimeAr("21-03-2026 14:30:15", t.format.fullDateTime);
-console.log(out); // "منذ ..."/"بعد ..."</code></pre>
-      </div>
-
-      
-
-      <h2>واجهة المكتبة (API)</h2>
-      <p>
-        عند استدعاء <code>timeAr()</code> ستحصل على كائن يحتوي على:
-      </p>
-      <ul>
-        <li><strong><code>format</code></strong>: مجموعة تنسيقات جاهزة.</li>
-        <li><strong><code>getTimeAr(time, timeFormat)</code></strong>: تحويل وقت/تاريخ إلى نص نسبي بالعربية.</li>
-        <li><strong><code>setTimezone(timezone)</code></strong>: ضبط التايمزون الافتراضي الذي تُحسب بناءً عليه الفروقات
-          الزمنية.</li>
-      </ul>
-
-      
-
-      <h2>الدالة <code>getTimeAr</code></h2>
-
-      <h3>التوقيع</h3>
-      <div class="code-block">
-        <div class="code-block-header">
-          <span>typescript</span>
-          <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
-        </div>
-        <pre><code class="language-typescript">getTimeAr(time: Date | string, timeFormat: string): string</code></pre>
-      </div>
-
-      <h3>ماذا تُرجع؟</h3>
-      <ul>
-        <li>إذا كان الفرق أقل من <strong>5 ثوانٍ</strong>: ترجع <strong><code>"الآن"</code></strong></li>
-        <li>إذا كان التاريخ في الماضي: تبدأ بـ <strong><code>"منذ"</code></strong></li>
-        <li>إذا كان التاريخ في المستقبل: تبدأ بـ <strong><code>"بعد"</code></strong></li>
-      </ul>
-
-      <h3>ما هو <code>timeFormat</code>؟</h3>
-      <p>
-        هو <strong>التنسيق</strong> الذي سيتم الاعتماد عليه لفهم قيمة <code>التاريخ والوقت</code> عندما يكونان
-        <strong>نصًا</strong>.
-      </p>
-
-      <!-- <div class="note">
-      <p style="margin: 0;">
-        ملاحظة مهمة: عند تمرير <code>Date</code> ككائن، يظل <code>timeFormat</code> مطلوبًا في التوقيع، لكنه لا يُستخدم في parsing (لأن <code>Date</code> واضحة).
-        الأفضل دائمًا تمرير أحد تنسيقات <code>t.format.*</code> للحفاظ على نمط موحد في مشروعك.
-      </p>
-    </div> -->
-
-      
-
-      <h2>التنسيقات الجاهزة <code>format</code></h2>
-      <p>هادي جميع القيم المتاحة حاليًا:</p>
-
-      <table>
-        <thead>
-          <tr>
-            <th>الاسم</th>
-            <th>القيمة</th>
-            <th>مثال نصي</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td data-label="الاسم"><code>shortDate</code></td>
-            <td data-label="القيمة"><code>DD-MM-YYYY</code></td>
-            <td data-label="مثال نصي"><code>21-03-2026</code></td>
-          </tr>
-          <tr>
-            <td data-label="الاسم"><code>longDate</code></td>
-            <td data-label="القيمة"><code>MMMM D, YYYY</code></td>
-            <td data-label="مثال نصي"><code>March 21, 2026</code></td>
-          </tr>
-          <tr>
-            <td data-label="الاسم"><code>shortTime</code></td>
-            <td data-label="القيمة"><code>HH:mm</code></td>
-            <td data-label="مثال نصي"><code>14:30</code></td>
-          </tr>
-          <tr>
-            <td data-label="الاسم"><code>longTime</code></td>
-            <td data-label="القيمة"><code>HH:mm:ss</code></td>
-            <td data-label="مثال نصي"><code>14:30:15</code></td>
-          </tr>
-          <tr>
-            <td data-label="الاسم"><code>fullDateTime</code></td>
-            <td data-label="القيمة"><code>DD-MM-YYYY HH:mm:ss</code></td>
-            <td data-label="مثال نصي"><code>21-03-2026 14:30:15</code></td>
-          </tr>
-          <tr>
-            <td data-label="الاسم"><code>monthDay</code></td>
-            <td data-label="القيمة"><code>MMMM D</code></td>
-            <td data-label="مثال نصي"><code>March 21</code></td>
-          </tr>
-          <tr>
-            <td data-label="الاسم"><code>monthYear</code></td>
-            <td data-label="القيمة"><code>MMMM YYYY</code></td>
-            <td data-label="مثال نصي"><code>March 2026</code></td>
-          </tr>
-          <tr>
-            <td data-label="الاسم"><code>dayMonthYear</code></td>
-            <td data-label="القيمة"><code>DD/MM/YYYY</code></td>
-            <td data-label="مثال نصي"><code>21/03/2026</code></td>
-          </tr>
-          <tr>
-            <td data-label="الاسم"><code>iso8601</code></td>
-            <td data-label="القيمة"><code>YYYY-MM-DDTHH:mm:ssZ[Z]</code></td>
-            <td data-label="مثال نصي"><code>2026-03-21T14:30:15Z</code></td>
-          </tr>
-          <tr>
-            <td data-label="الاسم"><code>time12h</code></td>
-            <td data-label="القيمة"><code>hh:mm A</code></td>
-            <td data-label="مثال نصي"><code>02:30 PM</code></td>
-          </tr>
-          <tr>
-            <td data-label="الاسم"><code>time12hSeconds</code></td>
-            <td data-label="القيمة"><code>hh:mm:ss A</code></td>
-            <td data-label="مثال نصي"><code>02:30:15 PM</code></td>
-          </tr>
-        </tbody>
-      </table>
-
-      
-
-      <h2>إدخال الوقت كـ <code>string</code> (أمثلة عملية)</h2>
-
-      <h3>1) تاريخ كامل</h3>
-      <div class="code-block">
-        <div class="code-block-header">
-          <span>typescript</span>
-          <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
-        </div>
-        <pre><code class="language-typescript">import timeAr from "time-ar";
-
-const t = timeAr();
-console.log(t.getTimeAr("21-03-2026 14:30:15", t.format.fullDateTime));</code></pre>
-      </div>
-
-      <h3>2) تاريخ فقط</h3>
-      <div class="code-block">
-        <div class="code-block-header">
-          <span>typescript</span>
-          <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
-        </div>
-        <pre><code class="language-typescript">import timeAr from "time-ar";
-
-const t = timeAr();
-console.log(t.getTimeAr("21-03-2026", t.format.shortDate));</code></pre>
-      </div>
-
-      <h3>3) وقت فقط (HH:mm أو HH:mm:ss)</h3>
-      <p>
-        إذا مررت وقتًا فقط مثل <code>"14:30"</code> أو <code>"14:30:15"</code> فالمكتبة تعتبره <strong>وقت اليوم
-          الحالي</strong> في التايمزون الحالي ثم تحسب الفرق مع الآن:
-      </p>
-      <div class="code-block">
-        <div class="code-block-header">
-          <span>typescript</span>
-          <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
-        </div>
-        <pre><code class="language-typescript">import timeAr from "time-ar";
-
-const t = timeAr();
-console.log(t.getTimeAr("14:30", t.format.shortTime));
-console.log(t.getTimeAr("14:30:15", t.format.longTime));</code></pre>
-      </div>
-
-      
-
-      <h2>ضبط المنطقة الزمنية (Timezone)</h2>
-      <p>
-        افتراضيًا، يتم اختيار التايمزون من نظام التشغيل.
-        يمكنك تغييره عبر <code>setTimezone</code>:
-      </p>
-      <div class="code-block">
-        <div class="code-block-header">
-          <span>typescript</span>
-          <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
-        </div>
-        <pre><code class="language-typescript">import timeAr from "time-ar";
-
-const t = timeAr();
-t.setTimezone("Africa/Cairo");
-// t.setTimezone("Africa/Algiers");
-// t.setTimezone("Africa/....");
-
-console.log(t.getTimeAr("21-03-2026 14:30:15", t.format.fullDateTime));</code></pre>
-      </div>
-
-      <h3>أخطاء متوقعة</h3>
-      <ul>
-        <li>إذا كانت المنطقة الزمنية غير صحيحة، سترمي الدالة خطأ:
-          <br>
-          <code dir="ltr">file:///path/index.js:4
-            t.setTimezone("...");</code>
-
+        <ul class="toc-list" id="toc-list">
+          <li class="toc-item"><a href="#التثبيت">التثبيت</a></li>
+        <li class="toc-item">
+          <details open class="toc-group">
+            <summary><a href="#الاستخدام-السريع">الاستخدام السريع</a></summary>
+            <ul class="toc-sublist">
+              <li><a href="#نسخة-الـ-cdn">نسخة الـ CDN</a></li>
+          <li><a href="#نسخة-الـ-npm">نسخة الـ npm</a></li>
+            </ul>
+          </details>
         </li>
-      </ul>
+        <li class="toc-item"><a href="#واجهة-المكتبة-api">واجهة المكتبة (API)</a></li>
+        <li class="toc-item">
+          <details open class="toc-group">
+            <summary><a href="#الدالة-gettimear">الدالة getTimeAr</a></summary>
+            <ul class="toc-sublist">
+              <li><a href="#التوقيع">التوقيع</a></li>
+          <li><a href="#ماذا-ترجع">ماذا تُرجع؟</a></li>
+          <li><a href="#ما-هو-timeformat">ما هو timeFormat؟</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="toc-item"><a href="#التنسيقات-الجاهزة-format">التنسيقات الجاهزة format</a></li>
+        <li class="toc-item">
+          <details open class="toc-group">
+            <summary><a href="#إدخال-الوقت-كـ-string-أمثلة-عملية">إدخال الوقت كـ string (أمثلة عملية)</a></summary>
+            <ul class="toc-sublist">
+              <li><a href="#1-تاريخ-كامل">1) تاريخ كامل</a></li>
+          <li><a href="#2-تاريخ-فقط">2) تاريخ فقط</a></li>
+          <li><a href="#3-وقت-فقط-hhmm-أو-hhmmss">3) وقت فقط (HH:mm أو HH:mm:ss)</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="toc-item">
+          <details open class="toc-group">
+            <summary><a href="#ضبط-المنطقة-الزمنية-timezone">ضبط المنطقة الزمنية (Timezone)</a></summary>
+            <ul class="toc-sublist">
+              <li><a href="#أخطاء-متوقعة">أخطاء متوقعة</a></li>
+            </ul>
+          </details>
+        </li>
+        <li class="toc-item"><a href="#ملاحظات-ودقة-الإخراج">ملاحظات ودقة الإخراج</a></li>
+        <li class="toc-item">
+          <details open class="toc-group">
+            <summary><a href="#أسئلة-شائعة">أسئلة شائعة</a></summary>
+            <ul class="toc-sublist">
+              <li><a href="#هل-يدعم-العرض-بالإنجليزية">هل يدعم العرض بالإنجليزية؟</a></li>
+          <li><a href="#هل-أستطيع-استخدام-تنسيق-غير-موجود">هل أستطيع استخدام تنسيق غير موجود؟</a></li>
+            </ul>
+          </details>
+        </li>
+        </ul>
+      </nav>
 
+      <article class="markdown-body">
+        <p>النتيجة تكون هكذا:</p>
+<ul>
+<li><strong>منذ ساعتين</strong></li>
+<li><strong>بعد 3 أيام</strong></li>
+<li><strong>الآن</strong></li>
+</ul>
+<h2 id="التثبيت"><img class="heading-gif" width="18" height="18" src="../gif/4.gif" alt="" aria-hidden="true"> التثبيت <a class="heading-anchor" href="#التثبيت" aria-label="رابط القسم">#</a></h2>
+<p>باستخدام CDN (للمواقع الثابتة):</p>
+
+<div class="code-block">
+  <div class="code-block-header">
+    <span>html</span>
+    <button type="button" class="copy-btn" onclick="copyCode(this)">نسخ</button>
+  </div>
+  <pre><code class="hljs language-html"><span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;https://cdn.jsdelivr.net/gh/0xdya/timeAr@cdn/dist/script.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span></code></pre>
+</div>
+<p>باستخدام npm:</p>
+
+<div class="code-block">
+  <div class="code-block-header">
+    <span>bash</span>
+    <button type="button" class="copy-btn" onclick="copyCode(this)">نسخ</button>
+  </div>
+  <pre><code class="hljs language-bash">npm i time-ar</code></pre>
+</div>
+<p>باستخدام pnpm:</p>
+
+<div class="code-block">
+  <div class="code-block-header">
+    <span>bash</span>
+    <button type="button" class="copy-btn" onclick="copyCode(this)">نسخ</button>
+  </div>
+  <pre><code class="hljs language-bash">pnpm add time-ar</code></pre>
+</div>
+<p>باستخدام yarn:</p>
+
+<div class="code-block">
+  <div class="code-block-header">
+    <span>bash</span>
+    <button type="button" class="copy-btn" onclick="copyCode(this)">نسخ</button>
+  </div>
+  <pre><code class="hljs language-bash">yarn add time-ar</code></pre>
+</div>
+<hr>
+<h2 id="الاستخدام-السريع"><img class="heading-gif" width="18" height="18" src="../gif/4.gif" alt="" aria-hidden="true"> الاستخدام السريع <a class="heading-anchor" href="#الاستخدام-السريع" aria-label="رابط القسم">#</a></h2>
+<h3 id="نسخة-الـ-cdn">نسخة الـ CDN <a class="heading-anchor" href="#نسخة-الـ-cdn" aria-label="رابط القسم">#</a></h3>
+<p>تتميز بخاصية <strong>التشغيل التلقائي</strong>؛ حيث تبحث المكتبة فور تحميلها عن العناصر التي تحمل كلاس <code>.time-ar</code> أو سمة <code>data-date</code> وتقوم بتحديثها كل 30 ثانية تلقائيًا.</p>
+<h4 id="مثال-html">مثال (HTML) <a class="heading-anchor" href="#مثال-html" aria-label="رابط القسم">#</a></h4>
+
+<div class="code-block">
+  <div class="code-block-header">
+    <span>html</span>
+    <button type="button" class="copy-btn" onclick="copyCode(this)">نسخ</button>
+  </div>
+  <pre><code class="hljs language-html"><span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;time-ar&quot;</span> <span class="hljs-attr">data-date</span>=<span class="hljs-string">&quot;2026-03-21T14:30:15&quot;</span>&gt;</span>سيتم التحديث هنا<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span>
+
+<span class="hljs-comment">&lt;!-- يمكنك أيضًا استخدام الطريقة المختصرة وتعطي نفس النتيجة --&gt;</span>
+<span class="hljs-tag">&lt;<span class="hljs-name">span</span> <span class="hljs-attr">class</span>=<span class="hljs-string">&quot;time-ar&quot;</span>&gt;</span>2026-03-21T14:30:15<span class="hljs-tag">&lt;/<span class="hljs-name">span</span>&gt;</span></code></pre>
+</div>
+<h3 id="نسخة-الـ-npm">نسخة الـ npm <a class="heading-anchor" href="#نسخة-الـ-npm" aria-label="رابط القسم">#</a></h3>
+<h4 id="مثال-typescript-amp-javascript">مثال TypeScript &amp; JavaScript <a class="heading-anchor" href="#مثال-typescript-amp-javascript" aria-label="رابط القسم">#</a></h4>
+
+<div class="code-block">
+  <div class="code-block-header">
+    <span>typescript</span>
+    <button type="button" class="copy-btn" onclick="copyCode(this)">نسخ</button>
+  </div>
+  <pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> timeAr <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;time-ar&quot;</span>;
+
+<span class="hljs-keyword">const</span> t = <span class="hljs-title function_">timeAr</span>();
+<span class="hljs-keyword">const</span> out = t.<span class="hljs-title function_">getTimeAr</span>(<span class="hljs-string">&quot;21-03-2026 14:30:15&quot;</span>, t.<span class="hljs-property">format</span>.<span class="hljs-property">fullDateTime</span>);
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(out); <span class="hljs-comment">// &quot;منذ ...&quot;/&quot;بعد ...&quot;</span></code></pre>
+</div>
+<h2 id="واجهة-المكتبة-api"><img class="heading-gif" width="18" height="18" src="../gif/4.gif" alt="" aria-hidden="true"> واجهة المكتبة (API) <a class="heading-anchor" href="#واجهة-المكتبة-api" aria-label="رابط القسم">#</a></h2>
+<p>عند استدعاء <code>timeAr()</code> ستحصل على كائن يحتوي على:</p>
+<ul>
+<li><strong><code>format</code></strong>: مجموعة تنسيقات جاهزة.</li>
+<li><strong><code>getTimeAr(time, timeFormat)</code></strong>: تحويل وقت/تاريخ إلى نص نسبي بالعربية.</li>
+<li><strong><code>setTimezone(timezone)</code></strong>: ضبط التايمزون الافتراضي الذي تُحسب بناءً عليه الفروقات الزمنية.</li>
+</ul>
+<h2 id="الدالة-gettimear"><img class="heading-gif" width="18" height="18" src="../gif/4.gif" alt="" aria-hidden="true"> الدالة <code>getTimeAr</code> <a class="heading-anchor" href="#الدالة-gettimear" aria-label="رابط القسم">#</a></h2>
+<h3 id="التوقيع">التوقيع <a class="heading-anchor" href="#التوقيع" aria-label="رابط القسم">#</a></h3>
+
+<div class="code-block">
+  <div class="code-block-header">
+    <span>typescript</span>
+    <button type="button" class="copy-btn" onclick="copyCode(this)">نسخ</button>
+  </div>
+  <pre><code class="hljs language-typescript"><span class="hljs-title function_">getTimeAr</span>(<span class="hljs-attr">time</span>: <span class="hljs-title class_">Date</span> | <span class="hljs-built_in">string</span>, <span class="hljs-attr">timeFormat</span>: <span class="hljs-built_in">string</span>): <span class="hljs-built_in">string</span></code></pre>
+</div>
+<h3 id="ماذا-ترجع">ماذا تُرجع؟ <a class="heading-anchor" href="#ماذا-ترجع" aria-label="رابط القسم">#</a></h3>
+<ul>
+<li>إذا كان الفرق أقل من <strong>5 ثوانٍ</strong>: ترجع <strong><code>&quot;الآن&quot;</code></strong></li>
+<li>إذا كان التاريخ في الماضي: تبدأ بـ <strong><code>&quot;منذ&quot;</code></strong></li>
+<li>إذا كان التاريخ في المستقبل: تبدأ بـ <strong><code>&quot;بعد&quot;</code></strong></li>
+</ul>
+<h3 id="ما-هو-timeformat">ما هو <code>timeFormat</code>؟ <a class="heading-anchor" href="#ما-هو-timeformat" aria-label="رابط القسم">#</a></h3>
+<p>هو <strong>التنسيق</strong> الذي سيتم الاعتماد عليه لفهم قيمة <code>التاريخ والوقت</code> عندما يكونان <strong>نصًا</strong>.</p>
+
+<div class="note note-purple">
+  <div class="note-title">ملاحظة</div>
+  <div class="note-content"><p>عند تمرير <code>Date</code> ككائن، يظل <code>timeFormat</code> مطلوبًا في التوقيع، لكنه لا يُستخدم في parsing (لأن <code>Date</code> واضحة). الأفضل دائمًا تمرير أحد تنسيقات <code>t.format.*</code> للحفاظ على نمط موحد في مشروعك.</p>
+</div>
+</div>
+<h2 id="التنسيقات-الجاهزة-format"><img class="heading-gif" width="18" height="18" src="../gif/4.gif" alt="" aria-hidden="true"> التنسيقات الجاهزة <code>format</code> <a class="heading-anchor" href="#التنسيقات-الجاهزة-format" aria-label="رابط القسم">#</a></h2>
+<p>هذه جميع القيم المتاحة حاليًا:</p>
+
+<div tabindex="0" role="region" aria-label="جدول" class="table-wrapper">
+  <table>
+    <thead><tr><th style="text-align:left">الاسم</th><th style="text-align:left">القيمة</th><th style="text-align:left">مثال نصي</th></tr></thead>
+    <tbody><tr><td data-label="الاسم" style="text-align:left"><code>shortDate</code></td><td data-label="القيمة" style="text-align:left"><code>DD-MM-YYYY</code></td><td data-label="مثال نصي" style="text-align:left"><code>21-03-2026</code></td></tr><tr><td data-label="الاسم" style="text-align:left"><code>longDate</code></td><td data-label="القيمة" style="text-align:left"><code>MMMM D, YYYY</code></td><td data-label="مثال نصي" style="text-align:left"><code>March 21, 2026</code></td></tr><tr><td data-label="الاسم" style="text-align:left"><code>shortTime</code></td><td data-label="القيمة" style="text-align:left"><code>HH:mm</code></td><td data-label="مثال نصي" style="text-align:left"><code>14:30</code></td></tr><tr><td data-label="الاسم" style="text-align:left"><code>longTime</code></td><td data-label="القيمة" style="text-align:left"><code>HH:mm:ss</code></td><td data-label="مثال نصي" style="text-align:left"><code>14:30:15</code></td></tr><tr><td data-label="الاسم" style="text-align:left"><code>fullDateTime</code></td><td data-label="القيمة" style="text-align:left"><code>DD-MM-YYYY HH:mm:ss</code></td><td data-label="مثال نصي" style="text-align:left"><code>21-03-2026 14:30:15</code></td></tr><tr><td data-label="الاسم" style="text-align:left"><code>monthDay</code></td><td data-label="القيمة" style="text-align:left"><code>MMMM D</code></td><td data-label="مثال نصي" style="text-align:left"><code>March 21</code></td></tr><tr><td data-label="الاسم" style="text-align:left"><code>monthYear</code></td><td data-label="القيمة" style="text-align:left"><code>MMMM YYYY</code></td><td data-label="مثال نصي" style="text-align:left"><code>March 2026</code></td></tr><tr><td data-label="الاسم" style="text-align:left"><code>dayMonthYear</code></td><td data-label="القيمة" style="text-align:left"><code>DD/MM/YYYY</code></td><td data-label="مثال نصي" style="text-align:left"><code>21/03/2026</code></td></tr><tr><td data-label="الاسم" style="text-align:left"><code>iso8601</code></td><td data-label="القيمة" style="text-align:left"><code>YYYY-MM-DDTHH:mm:ssZ[Z]</code></td><td data-label="مثال نصي" style="text-align:left"><code>2026-03-21T14:30:15Z</code></td></tr><tr><td data-label="الاسم" style="text-align:left"><code>time12h</code></td><td data-label="القيمة" style="text-align:left"><code>hh:mm A</code></td><td data-label="مثال نصي" style="text-align:left"><code>02:30 PM</code></td></tr><tr><td data-label="الاسم" style="text-align:left"><code>time12hSeconds</code></td><td data-label="القيمة" style="text-align:left"><code>hh:mm:ss A</code></td><td data-label="مثال نصي" style="text-align:left"><code>02:30:15 PM</code></td></tr></tbody>
+  </table>
+</div>
+<h2 id="إدخال-الوقت-كـ-string-أمثلة-عملية"><img class="heading-gif" width="18" height="18" src="../gif/4.gif" alt="" aria-hidden="true"> إدخال الوقت كـ <code>string</code> (أمثلة عملية) <a class="heading-anchor" href="#إدخال-الوقت-كـ-string-أمثلة-عملية" aria-label="رابط القسم">#</a></h2>
+<h3 id="1-تاريخ-كامل">1) تاريخ كامل <a class="heading-anchor" href="#1-تاريخ-كامل" aria-label="رابط القسم">#</a></h3>
+
+<div class="code-block">
+  <div class="code-block-header">
+    <span>typescript</span>
+    <button type="button" class="copy-btn" onclick="copyCode(this)">نسخ</button>
+  </div>
+  <pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> timeAr <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;time-ar&quot;</span>;
+
+<span class="hljs-keyword">const</span> t = <span class="hljs-title function_">timeAr</span>();
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(t.<span class="hljs-title function_">getTimeAr</span>(<span class="hljs-string">&quot;21-03-2026 14:30:15&quot;</span>, t.<span class="hljs-property">format</span>.<span class="hljs-property">fullDateTime</span>));</code></pre>
+</div>
+<h3 id="2-تاريخ-فقط">2) تاريخ فقط <a class="heading-anchor" href="#2-تاريخ-فقط" aria-label="رابط القسم">#</a></h3>
+
+<div class="code-block">
+  <div class="code-block-header">
+    <span>typescript</span>
+    <button type="button" class="copy-btn" onclick="copyCode(this)">نسخ</button>
+  </div>
+  <pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> timeAr <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;time-ar&quot;</span>;
+
+<span class="hljs-keyword">const</span> t = <span class="hljs-title function_">timeAr</span>();
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(t.<span class="hljs-title function_">getTimeAr</span>(<span class="hljs-string">&quot;21-03-2026&quot;</span>, t.<span class="hljs-property">format</span>.<span class="hljs-property">shortDate</span>));</code></pre>
+</div>
+<h3 id="3-وقت-فقط-hhmm-أو-hhmmss">3) وقت فقط (HH:mm أو HH:mm:ss) <a class="heading-anchor" href="#3-وقت-فقط-hhmm-أو-hhmmss" aria-label="رابط القسم">#</a></h3>
+<p>إذا مررت وقتًا فقط مثل <code>&quot;14:30&quot;</code> أو <code>&quot;14:30:15&quot;</code> فالمكتبة تعتبره <strong>وقت اليوم الحالي</strong> في التايمزون الحالي ثم تحسب الفرق مع الآن:</p>
+
+<div class="code-block">
+  <div class="code-block-header">
+    <span>typescript</span>
+    <button type="button" class="copy-btn" onclick="copyCode(this)">نسخ</button>
+  </div>
+  <pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> timeAr <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;time-ar&quot;</span>;
+
+<span class="hljs-keyword">const</span> t = <span class="hljs-title function_">timeAr</span>();
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(t.<span class="hljs-title function_">getTimeAr</span>(<span class="hljs-string">&quot;14:30&quot;</span>, t.<span class="hljs-property">format</span>.<span class="hljs-property">shortTime</span>));
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(t.<span class="hljs-title function_">getTimeAr</span>(<span class="hljs-string">&quot;14:30:15&quot;</span>, t.<span class="hljs-property">format</span>.<span class="hljs-property">longTime</span>));</code></pre>
+</div>
+<h2 id="ضبط-المنطقة-الزمنية-timezone"><img class="heading-gif" width="18" height="18" src="../gif/4.gif" alt="" aria-hidden="true"> ضبط المنطقة الزمنية (Timezone) <a class="heading-anchor" href="#ضبط-المنطقة-الزمنية-timezone" aria-label="رابط القسم">#</a></h2>
+<p>افتراضيًا، يتم اختيار التايمزون من نظام التشغيل. يمكنك تغييره عبر <code>setTimezone</code>:</p>
+
+<div class="code-block">
+  <div class="code-block-header">
+    <span>typescript</span>
+    <button type="button" class="copy-btn" onclick="copyCode(this)">نسخ</button>
+  </div>
+  <pre><code class="hljs language-typescript"><span class="hljs-keyword">import</span> timeAr <span class="hljs-keyword">from</span> <span class="hljs-string">&quot;time-ar&quot;</span>;
+
+<span class="hljs-keyword">const</span> t = <span class="hljs-title function_">timeAr</span>();
+t.<span class="hljs-title function_">setTimezone</span>(<span class="hljs-string">&quot;Africa/Cairo&quot;</span>);
+<span class="hljs-comment">// t.setTimezone(&quot;Africa/Algiers&quot;);</span>
+
+<span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(t.<span class="hljs-title function_">getTimeAr</span>(<span class="hljs-string">&quot;21-03-2026 14:30:15&quot;</span>, t.<span class="hljs-property">format</span>.<span class="hljs-property">fullDateTime</span>));</code></pre>
+</div>
+<h3 id="أخطاء-متوقعة">أخطاء متوقعة <a class="heading-anchor" href="#أخطاء-متوقعة" aria-label="رابط القسم">#</a></h3>
+<ul>
+<li>إذا كانت المنطقة الزمنية غير صحيحة، سترمي الدالة خطأ:
+<code>file:///path/index.js:4 t.setTimezone(&quot;...&quot;);</code></li>
+</ul>
+<h2 id="ملاحظات-ودقة-الإخراج"><img class="heading-gif" width="18" height="18" src="../gif/4.gif" alt="" aria-hidden="true"> ملاحظات ودقة الإخراج <a class="heading-anchor" href="#ملاحظات-ودقة-الإخراج" aria-label="رابط القسم">#</a></h2>
+<ul>
+<li><strong>تحليل التنسيقات صارم:</strong> إذا لم تتطابق قيمة التاريخ النصية مع <code>التنسيق الذي تم اختياره</code> سيتم رمي خطأ مثل:
+<code>Invalid Date: The provided date ... does not match the format ...</code></li>
+<li><strong>الوحدات المدعومة:</strong> ثانية، دقيقة، ساعة، يوم، أسبوع، شهر، سنة.</li>
+<li><strong>صياغة الجمع:</strong> يتم تطبيق صيغ عربية مختلفة (مفرد/مثنى/جمع حتى 10/مفرد منصوب بعد 10) مثل:
+<code>منذ ساعة</code>، <code>منذ ساعتين</code>، <code>منذ 3 ساعات</code>، <code>منذ 11 ساعة</code></li>
+</ul>
+<h2 id="أسئلة-شائعة"><img class="heading-gif" width="18" height="18" src="../gif/4.gif" alt="" aria-hidden="true"> أسئلة شائعة <a class="heading-anchor" href="#أسئلة-شائعة" aria-label="رابط القسم">#</a></h2>
+<h3 id="هل-يدعم-العرض-بالإنجليزية">هل يدعم العرض بالإنجليزية؟ <a class="heading-anchor" href="#هل-يدعم-العرض-بالإنجليزية" aria-label="رابط القسم">#</a></h3>
+<p>أكيد لا ._.، سبب صنعنا لهذه المكتبة لتكون أول مكتبة عربية خام، تدعم النحو وليس ترجمة آلية.</p>
+<h3 id="هل-أستطيع-استخدام-تنسيق-غير-موجود">هل أستطيع استخدام تنسيق غير موجود؟ <a class="heading-anchor" href="#هل-أستطيع-استخدام-تنسيق-غير-موجود" aria-label="رابط القسم">#</a></h3>
+<p>نعم، يقبل أي تنسيق عبر:</p>
+
+<div class="code-block">
+  <div class="code-block-header">
+    <span>typescript</span>
+    <button type="button" class="copy-btn" onclick="copyCode(this)">نسخ</button>
+  </div>
+  <pre><code class="hljs language-typescript"><span class="hljs-variable language_">console</span>.<span class="hljs-title function_">log</span>(t.<span class="hljs-title function_">getTimeAr</span>(<span class="hljs-string">&quot;2026|03|21 14-30-15&quot;</span>, <span class="hljs-string">&quot;YYYY|MM|DD HH-mm-ss&quot;</span>));</code></pre>
+</div>
+
+      </article>
 
       
-
-      <h2>ملاحظات ودقة الإخراج</h2>
-      <ul>
-        <li><strong> تحليل التنسيقات صارم:</strong> إذا لم تتطابق قيمة التاريخ النصية مع
-          <code>التنسيق الذي تم اختياره</code> سيتم رمي خطأ مثل:
-          <div style="margin-top: 6px;">
-            <code>Invalid Date: The provided date ... does not match the format ...</code>
-          </div>
-        </li>
-        <li><strong>الوحدات المدعومة:</strong> ثانية، دقيقة، ساعة، يوم، أسبوع، شهر، سنة.</li>
-        <li><strong>صياغة الجمع:</strong> يتم تطبيق صيغ عربية مختلفة (مفرد/مثنى/جمع حتى 10/مفرد منصوب بعد 10) مثل:
-          <div style="margin-top: 6px;">
-            <code>منذ ساعة</code>، <code>منذ ساعتين</code>، <code>منذ 3 ساعات</code>، <code>منذ 11 ساعة</code>
-          </div>
-        </li>
-      </ul>
-
-
-      <h2><img width="16" src="../gif/4.gif">أسئلة شائعة</h2>
-
-      <h3>هل يدعم العرض بالانجليزية ؟</h3>
-      <p>
-        أكيد لا ._.
-        ،سبب صنعنا لهاد المكتبة لتكون أول مكتبة عربية خام، تدعم النحو وليس ترجمة آلية.
-      </p>
-      <!-- <h3>هل المكتبة تُرجع “تنسيق تاريخ” (مثل 21/03/2026)؟</h3>
-    <p>
-      لا. وظيفتها الأساسية <strong>الوقت النسبي</strong> (منذ/بعد/الآن).
-      أما القيم داخل <code>format</code> فهي <strong>قوالب</strong> جاهزة لتسهيل إدخال التاريخ/الوقت كسلاسل نصية.
-    </p> -->
-
-      <h3>هل أستطيع استخدام تنسيق غير الموجود ؟</h3>
-      <p>
-        نعم، يقبل أي تنسيق عبر:
-      </p>
-      <div class="code-block">
-        <div class="code-block-header">
-          <span>typescript</span>
-          <button class="copy-btn" onclick="copyCode(this)">نسخ</button>
-        </div>
-        <pre><code class="language-typescript">console.log(t.getTimeAr("2026|03|21 14-30-15", "YYYY|MM|DD HH-mm-ss"));</code></pre>
-      </div>
-
-      <!-- <h2><img width="16" src="../gif/4.gif"> التعليقات</h2>
-      <div class="giscus-wrapper">
-        <div class="giscus"></div>
-      </div> -->
-
-      <!-- <div class="footer-star">
-        <hr class="footer-hr">
-        <p>
-          المحتوى العربي التقني نادر، وكل مشروع مفتوح المصدر بالعربية يستحق الدعم.<br>
-          إذا أفادك السكربت أو أردت تشجيع هذا النوع من المشاريع، <strong>ضع نجمة على المستودع</strong>.
-        </p>
-        <div class="footer-star-btns">
-          <a class="star-btn" href="https://github.com/0xdya/timeAr/" target="_blank">
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
-              <path
-                d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z" />
-            </svg>
-            أعطِ نجمة
-          </a>
-          <a class="star-btn-2" href="https://github.com/0xdya/timeAr/fork/" target="_blank">
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
-              <path
-                d="M2.5 0C1.11929 0 0 1.11929 0 2.5C0 3.70948 0.85888 4.71836 2 4.94999V10.05C0.85888 10.2816 0 11.2905 0 12.5C0 13.8807 1.11929 15 2.5 15C3.88071 15 5 13.8807 5 12.5C5 11.2905 4.14112 10.2816 3 10.05V9H9.5C11.433 9 13 7.433 13 5.5V4.94999C14.1411 4.71836 15 3.70948 15 2.5C15 1.11929 13.8807 0 12.5 0C11.1193 0 10 1.11929 10 2.5C10 3.70948 10.8589 4.71836 12 4.94999V5.5C12 6.88071 10.8807 8 9.5 8H3V4.94999C4.14112 4.71836 5 3.70948 5 2.5C5 1.11929 3.88071 0 2.5 0Z" />
-            </svg>
-            fork
-          </a>
-          <a class="star-btn-2" href="./community/" target="_blank">
-            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
-              <path
-                d="M2.5 0C1.11929 0 0 1.11929 0 2.5C0 3.70948 0.85888 4.71836 2 4.94999V10.05C0.85888 10.2816 0 11.2905 0 12.5C0 13.8807 1.11929 15 2.5 15C3.88071 15 5 13.8807 5 12.5C5 11.2905 4.14112 10.2816 3 10.05V9H9.5C11.433 9 13 7.433 13 5.5V4.94999C14.1411 4.71836 15 3.70948 15 2.5C15 1.11929 13.8807 0 12.5 0C11.1193 0 10 1.11929 10 2.5C10 3.70948 10.8589 4.71836 12 4.94999V5.5C12 6.88071 10.8807 8 9.5 8H3V4.94999C4.14112 4.71836 5 3.70948 5 2.5C5 1.11929 3.88071 0 2.5 0Z" />
-            </svg>
-            Community
-          </a>
-        </div>
-      </div> -->
-
       <footer class="wf">
         <div class="wf-main">
-      
-          <div class="wf-text">
-            <!-- <p class="wf-label">لماذا الدعم؟</p> -->
-            <p class="wf-desc">
-              المحتوى العربي التقني نادر، وكل مشروع مفتوح المصدر بالعربية يستحق الدعم.
-              إذا أفادك السكربت أو أردت تشجيع هذا النوع من المشاريع،
-              <a href="https://github.com/0xdya/timeAr"><strong>ضع نجمة على المستودع.</strong></a>
-            </p>
-            <div class="wf-group">
-              <p class="wf-group-label">المجتمع</p>
-              <div class="wf-btns">
-       
-                <a href="./community" class="wf-btn">
-                  <svg viewBox="0 0 16 16" fill="currentColor">
-                    <path d="M7 14s-1 0-1-1 1-4 5-4 5 3 5 4-1 1-1 1H7Zm4-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6Zm-5.784 6A2.238 2.238 0 0 1 5 13c0-1.355.68-2.75 1.936-3.72A6.325 6.325 0 0 0 5 9c-4 0-5 3-5 4s1 1 1 1h4.216ZM4.5 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/>
-                  </svg>
-                  صفحة التعليقات & الابلاغات ...
-                </a>
-              </div>
-            </div>
+          <div>
+            <div class="wf-label">time-ar</div>
+            <p class="wf-desc">المحتوى العربي التقني نادر، وكل مشروع مفتوح المصدر بالعربية يستحق الدعم. إذا أفادك السكربت أو أردت تشجيع هذا النوع من المشاريع، <strong>ضع نجمة على المستودع.</strong></p>
           </div>
           <div class="wf-links">
-      
             <div class="wf-group">
-              <p class="wf-group-label">المستودع</p>
+              <p class="wf-group-label">المشروع</p>
               <div class="wf-btns">
-                <a href="https://github.com/0xdya/timeAr" class="wf-btn wf-btn-star">
-                  <svg viewBox="0 0 16 16" fill="currentColor">
-                    <path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/>
-                  </svg>
-                  أعطِ نجمة
-                </a>
-                <a href="https://github.com/0xdya/timeAr/fork" class="wf-btn">
-                  <svg viewBox="0 0 16 16" fill="currentColor">
-                    <path d="M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z"/>
-                  </svg>
-                  fork
-                </a>
-                <a href="https://github.com/0xdya/timeAr" class="wf-btn">
-                  <svg viewBox="0 0 16 16" fill="currentColor">
-                    <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
-                  </svg>
-                  الكود المصدري
-                </a>
+                <a href="https://github.com/0xdya/timeAr" target="_blank" rel="noopener" class="wf-btn wf-btn-star">★ نجمة على GitHub</a>
+                       <a href="https://github.com/0xdya/timeAr" target="_blank" rel="noopener" class="wf-btn">الكود المصدري</a>
+                <a href="../" class="wf-btn">كل المقالات</a>
               </div>
             </div>
-      
             <div class="wf-group">
-              <p class="wf-group-label">التوزيع</p>
-              <div class="wf-btns">
-                <a href="https://www.npmjs.com/package/time-ar/" class="wf-btn">
-                  <svg viewBox="0 0 16 16" fill="currentColor">
-                    <path d="M0 0h16v16H0V0Zm1.5 1.5v13h13v-13h-13Zm2 2h9v9H12V5H5v7H3.5V3.5Zm3 1.5h1.5v6H6.5V5Z"/>
-                  </svg>
-                  npm
-                </a>
-                <a href="https://www.jsdelivr.com/package/npm/time-ar" class="wf-btn">
-                  <svg viewBox="0 0 16 16" fill="currentColor">
-                    <path d="M8 0a8 8 0 1 0 0 16A8 8 0 0 0 8 0ZM4.5 7.5h2v-2h1v2h2v1h-2v2h-1v-2h-2v-1Z"/>
-                  </svg>
-                  jsDelivr
-                </a>
-               
-              </div>
-            </div>
-
-
-      
+                    <p class="wf-group-label">التوزيع</p>
+                    <div class="wf-btns"><a href="https://www.npmjs.com/package/time-ar/" target="_blank" rel="noopener" class="wf-btn">npm</a>
+                <a href="https://www.jsdelivr.com/package/npm/time-ar" target="_blank" rel="noopener" class="wf-btn">jsDelivr</a></div>
+                  </div>
           </div>
         </div>
-      
         <div class="wf-bottom">
           <span class="wf-credit">
-            صُنع بواسطة <a href="https://0xdya.vercel.app">@ضياء‌الدين</a>
+            صُنع بواسطة <a href="https://0xdya.vercel.app" target="_blank" rel="noopener">@ضياء‌الدين</a>
           </span>
-          <button class="wf-btn wf-theme" id="theme-toggle" onclick="toggleTheme()">
+          <button type="button" class="wf-btn wf-theme" id="theme-toggle">
             ◐ تغيير الثيم
           </button>
         </div>
       </footer>
-
     </main>
-
-  <!-- <script>
-    (function() {
-      const container = document.querySelector('.giscus');
-      if (!container) return;
-  
-      container.innerHTML = '';
-  
-      const script = document.createElement('script');
-      script.src = "https://giscus.app/client.js";
-      script.setAttribute('data-repo', "0xdya/d1wiki");
-      script.setAttribute('data-repo-id', "R_kgDOPqo2eQ");
-      script.setAttribute('data-category', "General");
-      script.setAttribute('data-category-id', "DIC_kwDOPqo2ec4C7AlB");
-      
-      script.setAttribute('data-mapping', "pathname");
-      
-      script.setAttribute('data-strict', "1");
-      script.setAttribute('data-reactions-enabled', "0");
-      script.setAttribute('data-emit-metadata', "0");
-      script.setAttribute('data-input-position', "bottom");
-      
-      script.setAttribute('data-theme', "https://0xdya.github.io/d1wiki/css/giscus-theme.css");
-      
-      script.setAttribute('data-lang', "ar");
-      script.setAttribute('crossorigin', "anonymous");
-      script.async = true;
-  
-      container.appendChild(script);
-    })();
-  </script> -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-  <script>hljs.highlightAll();</script>
+  </div>
 
   <script src="../js/script.js"></script>
-  <script>
-    function copyCode(btn) {
-      const pre = btn.closest('.code-block').querySelector('pre code');
-      navigator.clipboard.writeText(pre.innerText).then(() => {
-        btn.textContent = '✓ تم';
-        btn.classList.add('copied');
-        setTimeout(() => { btn.textContent = 'نسخ'; btn.classList.remove('copied'); }, 1800);
-      });
-    }
-
-    const ICONS = {
-      star: `<svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>`,
-      fork: `<svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><path d="M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z"/></svg>`,
-    };
-
-    const LANG_COLORS = {
-      JavaScript: '#f1e05a', TypeScript: '#3178c6', Python: '#3572A5',
-      Shell: '#89e051', Bash: '#89e051', CSS: '#563d7c', HTML: '#e34c26',
-    };
-    function langColor(l) { return LANG_COLORS[l] || '#8b8b8b'; }
-
-    async function loadGHMeta() {
-      try {
-        const res = await fetch('https://api.github.com/repos/0xdya/timeAr', {
-          headers: { 'Accept': 'application/vnd.github+json' }
-        });
-        if (!res.ok) throw new Error();
-        const d = await res.json();
-        const meta = document.getElementById('gh-meta');
-        meta.innerHTML = `
-      <span>${ICONS.star} ${d.stargazers_count}</span>
-      <span>${ICONS.fork} ${d.forks_count}</span>
-      ${d.language ? `<span><span class="lang-dot" style="background:${langColor(d.language)}"></span>${d.language}</span>` : ''}
-      <a class="gh-link" href="https://github.com/0xdya/timeAr" target="_blank">
-        <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-        GitHub
-      </a>
-    `;
-      } catch {
-        document.getElementById('gh-meta').innerHTML =
-          `<a class="gh-link" href="https://github.com/0xdya/timeAr" target="_blank">GitHub</a>`;
-      }
-    }
-
-    loadGHMeta();
-  </script>
+  <script>loadGHMeta("0xdya/timeAr");</script>
 </body>
-
 </html>

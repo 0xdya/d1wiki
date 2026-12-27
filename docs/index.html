@@ -1,25 +1,25 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>d1wiki</title>
-<meta name="author" content="0xdya">
-<meta http-equiv="Content-Language" content="ar">
-<meta name="description" content="موقع عربي اشارك فيه شروحاتي التقنية">
-<meta name="keywords" content="d1wiki, d1, wiki, 0xdya">
-<meta name="robots" content="index, follow">
-<meta property="og:title" content="d1wiki">
-<meta property="og:description" content="موقع عربي اشارك فيه شروحاتي التقنية">
-<meta property="og:image" content="https://d1wiki.vercel.app/d1logo.png">
-<meta property="og:url" content="https://d1wiki.vercel.app/">
-<meta property="og:type" content="website">
-<link rel="manifest" href="/site.webmanifest">
-<link rel="icon" href="./d1logo.png" type="png">
-<link rel="canonical" href="https://d1wiki.vercel.app/">
-<link href="https://cdn.jsdelivr.net/npm/fork-corner/dist/fork-corner.min.css" rel="stylesheet" />
-<style>
-  :root {
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>d1wiki</title>
+  <meta name="author" content="0xdya">
+  <meta http-equiv="Content-Language" content="ar">
+  <meta name="description" content="موقع عربي أشارك فيه شروحاتي التقنية">
+  <meta name="keywords" content="d1wiki, d1, wiki, 0xdya">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="d1wiki">
+  <meta property="og:description" content="موقع عربي أشارك فيه شروحاتي التقنية">
+  <meta property="og:image" content="https://d1wiki.vercel.app/d1logo.png">
+  <meta property="og:url" content="https://d1wiki.vercel.app/">
+  <meta property="og:type" content="website">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="icon" href="./d1logo.png" type="image/png">
+  <link rel="canonical" href="https://d1wiki.vercel.app/">
+  <link href="https://cdn.jsdelivr.net/npm/fork-corner/dist/fork-corner.min.css" rel="stylesheet" />
+  <style>
+    :root {
       --bg: #080808;
       --surface: #0a0a0a;
       --surface-secondary: #21262d;
@@ -33,141 +33,193 @@
       --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
       --radius: 8px;
       --transition: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-  }
-  
-  *, *::before, *::after { box-sizing: border-box; }
-  
-  body {
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
       font-family: var(--font-sans);
       background-color: var(--bg);
       margin: 0;
       color: var(--text-main);
       line-height: 1.6;
       -webkit-font-smoothing: antialiased;
-  }
-  
-  .container {
+    }
+
+    .container {
       width: 100%;
       max-width: 840px;
       margin: 0 auto;
       padding: 60px 22px;
       min-height: 100vh;
-  }
-  
-  .header {
+    }
+
+    .header {
       text-align: center;
-      margin-bottom: 60px;
+      margin-bottom: 40px;
       position: relative;
-  }
-  
-  .header h1 {
+    }
+
+    .header h1 {
       font-size: 3rem;
       font-weight: 900;
-      margin-bottom: 10px;
+      margin: 0 0 10px;
       color: var(--accent);
       letter-spacing: -1px;
-  }
-  
-  .header p {
+    }
+
+    .header p {
       margin: 0;
       color: var(--text-muted);
       font-size: 1.1rem;
-  }
-  
-  .header::after {
+    }
+
+    .header::after {
       content: "";
       display: block;
       width: 60px;
       height: 4px;
       background: var(--purple);
-      margin: 30px auto 0;
+      margin: 28px auto 0;
       border-radius: 2px;
-  }
-  
-  .articles { display: grid; gap: 24px; }
-  
-  .card {
+    }
+
+    .search-bar {
+      margin-bottom: 28px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 16px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      color: var(--accent);
+      font-family: inherit;
+      font-size: 1rem;
+      outline: none;
+      transition: border-color var(--transition);
+    }
+
+    .search-input:focus {
+      border-style: solid;
+      border-color: var(--purple);
+    }
+
+    .search-input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .articles { display: grid; gap: 24px; }
+
+    .card {
       background: transparent;
       border: 1px dashed var(--border);
       border-radius: 8px;
       padding: 24px;
       transition: all var(--transition);
     }
-    
+
     .card:hover {
-      /* transform: translateY(-2px); */
       border-color: var(--border-hover);
-      border: 1px solid var(--border);
-  }
-  
-  .card-header {
+      border-style: solid;
+    }
+
+    .card-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
       margin-bottom: 12px;
       flex-wrap: wrap;
-  }
-  
-  .card h2 { 
-      font-size: 1.6rem; 
-      margin: 0; 
+    }
+
+    .card h2 {
+      font-size: 1.55rem;
+      margin: 0;
       color: var(--accent);
       font-weight: 800;
-  }
-  
-  .lang-badge {
+    }
+
+    .card h2 a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .card h2 a:hover {
+      color: var(--link);
+    }
+
+    .lang-badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       font-size: 13px;
       color: var(--text-muted);
-  }
-  
-  .lang-dot {
-      width: 10px; height: 10px;
+    }
+
+    .lang-dot {
+      width: 10px;
+      height: 10px;
       border-radius: 50%;
-  }
-  
-  .card p {
-      font-size: 1.2rem;
+    }
+
+    .card p {
+      font-size: 1.1rem;
       color: var(--text-main);
-      margin-bottom: 20px;
+      margin: 0 0 18px;
       opacity: 0.9;
-  }
-  
-  .gh-stats {
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .tag {
+      font-size: 12px;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border);
+      padding: 2px 10px;
+      border-radius: 999px;
+    }
+
+    .gh-stats {
       display: flex;
       gap: 20px;
       font-size: 14px;
       color: var(--text-muted);
-      margin-bottom: 20px;
-  }
-  
-  .gh-stats span {
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .gh-stats span {
       display: inline-flex;
       align-items: center;
       gap: 5px;
-  }
-  
-  .card-footer {
+    }
+
+    .card-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 15px;
-      padding-top: 20px;
+      padding-top: 18px;
       border-top: 1px solid var(--border);
-  }
-  
-  .card-footer .updated {
+    }
+
+    .card-footer .updated {
       font-size: 13px;
       color: var(--text-muted);
-  }
-  
-  .card-actions { display: flex; gap: 12px; }
-  
-  .btn {
+    }
+
+    .card-actions { display: flex; gap: 12px; }
+
+    .btn {
       display: inline-flex;
       align-items: center;
       padding: 8px 18px;
@@ -176,78 +228,81 @@
       font-size: 14px;
       font-weight: 600;
       transition: all var(--transition);
-  }
-  
-  .btn-primary { 
-      background: var(--accent); 
-      color: var(--bg) !important; 
-  }
-  
-  .btn-ghost {
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: var(--bg) !important;
+    }
+
+    .btn-ghost {
       background: var(--surface-secondary);
       color: var(--accent);
       border: 1px solid var(--border);
-  }
-  
-  .btn:hover { opacity: 0.9; transform: scale(1.1); }
-  
-  .contributors {
-      margin: 20px 0;
+    }
+
+    .btn:hover { opacity: 0.9; transform: translateY(-1px); }
+
+    .contributors {
+      margin: 18px 0;
       padding: 12px;
       background: rgba(168, 85, 247, 0.05);
-      /* border-radius: 8px; */
       border-right: 3px solid var(--purple);
-  }
-  
-  .contributors-title {
+    }
+
+    .contributors-title {
       font-size: 0.85rem;
       color: var(--purple);
       margin-bottom: 10px;
       font-weight: 700;
-  }
-  
-  .contributors-list {
+    }
+
+    .contributors-list {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-  }
-  
-  .contributor-item {
+    }
+
+    .contributor-item {
       display: flex;
       align-items: center;
       gap: 8px;
       text-decoration: none;
       color: var(--text-main);
       font-size: 12px;
-      padding: 4px 4px 4px 6px;
+      padding: 4px 4px 4px 8px;
       border-radius: 200px;
       border: 1px solid var(--border);
       background: var(--surface);
       transition: border-color var(--transition);
-  }
-  
-  .contributor-item:hover {
-      border-color: var(--purple);
-  }
-  
-  .contributor-avatar {
+    }
+
+    .contributor-item:hover { border-color: var(--purple); }
+
+    .contributor-avatar {
       width: 22px;
       height: 22px;
       border-radius: 50%;
-  }
-  
-  .footer {
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--text-muted);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+
+    .footer {
       margin-top: 80px;
       padding: 40px 0;
       border-top: 1px solid var(--border);
       text-align: center;
       font-size: 0.95rem;
       color: var(--text-muted);
-  }
-  
-  .footer a { color: var(--link); text-decoration: none; }
-  
-  .gh-loading { color: var(--purple); font-size: 13px; }
+    }
+
+    .footer a { color: var(--link); text-decoration: none; }
   </style>
 </head>
 <body>
@@ -261,202 +316,215 @@
     <p>دليل موحد لكل المقالات والسكربتات التي أكتبها</p>
   </div>
 
-  <div class="articles" id="projects-container">
+  <div class="search-bar">
+    <input type="search" id="wiki-search" class="search-input" placeholder="ابحث في المقالات والشروحات..." aria-label="ابحث في المقالات">
   </div>
 
-  <div class="footer">developed by <a href="https://0xdya.vercel.app/" >@0xdya</a></div>
+  <div class="articles" id="projects-container"></div>
+
+  <div class="footer">developed by <a href="https://0xdya.vercel.app/">@0xdya</a></div>
 </div>
 
-<script>const GITHUB_USER = '0xdya';
-
-const projects = [
-  { repo: 'wta',   articlePath: './wta/',   label: 'اقرأ المزيد', showContributors: true },
-  { repo: 'timeAr',   articlePath: './time-ar/',   label: 'اقرأ المزيد', showContributors: true },
-  { repo: 'hnt',      articlePath: './hnt/',       label: 'اقرأ المزيد' },
-  { repo: 'fastpush', articlePath: './fastpush/',  label: 'اقرأ المزيد' },
+<script>
+const ARTICLES = [
+  {
+    "slug": "wta",
+    "title": "WTA (Website To App)",
+    "description": "أداة تُستخدم في الطرفية، تحول أي موقع إلى تطبيق مستقل على سطح المكتب في لينكس، مع أيقونة قابلة للتخصيص تظهر في قائمة التطبيقات، يدعم كل wm & de.",
+    "repo": "0xdya/wta",
+    "showContributors": true,
+    "date": "2026-12-27T23:25:08.604Z",
+    "tags": [
+      "bash",
+      "linux",
+      "desktop"
+    ],
+    "articlePath": "./wta/"
+  },
+  {
+    "slug": "hnt",
+    "title": "HNT",
+    "description": "سكربت bash بسيط للتحكم في درجات الإضاءة الليلية على هايبرلاند (Hyprland) مع دعم كامل للغة العربية. و HNT هي اختصار لـ Hyprland Nightlight Toggle.",
+    "repo": "0xdya/HNT",
+    "showContributors": false,
+    "date": "2026-12-27T23:21:07.133Z",
+    "tags": [
+      "bash",
+      "hyprland",
+      "linux"
+    ],
+    "articlePath": "./hnt/"
+  },
+  {
+    "slug": "fastpush",
+    "title": "fastpush",
+    "description": "سكربت Bash واحد وبسيط يختصر add وcommit وpush بدون تكرار.",
+    "repo": "0xdya/fastpush",
+    "showContributors": false,
+    "date": "2026-12-27T23:21:07.128Z",
+    "tags": [
+      "bash",
+      "git",
+      "cli"
+    ],
+    "articlePath": "./fastpush/"
+  },
+  {
+    "slug": "time-ar",
+    "title": "time-ar",
+    "description": "أول مكتبة npm/cdn عربية مفتوحة المصدر بالشراكة مع الباشمهندس @محمود لعرض كم مضى وتبقى من الزمن مع التركيز على سلامة اللغة والنحو، مع الإمكانية الكاملة في التخصيص والتعديل.",
+    "repo": "0xdya/timeAr",
+    "showContributors": true,
+    "date": "2026-12-27T23:10:21.588Z",
+    "tags": [
+      "npm",
+      "typescript",
+      "arabic"
+    ],
+    "articlePath": "./time-ar/"
+  }
 ];
 
 const LANG_COLORS = {
   JavaScript: '#f1e05a',
   TypeScript: '#3178c6',
-  Python:     '#3572A5',
-  Rust:       '#dea584',
-  Go:         '#00ADD8',
-  Shell:      '#89e051',
-  Bash:       '#89e051',
-  CSS:        '#563d7c',
-  HTML:       '#e34c26',
-  C:          '#555555',
-  // 'C++':      '#f34b7d',
-  Lua:        '#000080',
-  Ruby:       '#701516',
-  default:    '#8b8b8b',
+  Python: '#3572A5',
+  Rust: '#dea584',
+  Go: '#00ADD8',
+  Shell: '#89e051',
+  Bash: '#89e051',
+  CSS: '#563d7c',
+  HTML: '#e34c26',
+  C: '#555555',
+  Lua: '#000080',
+  Ruby: '#701516',
+  default: '#8b8b8b',
 };
-
-function langColor(lang) {
-  return LANG_COLORS[lang] || LANG_COLORS.default;
-}
-
-function formatDate(iso) {
-  const d = new Date(iso);
-  return d.toLocaleDateString('ar-DZ', { year: 'numeric', month: 'short', day: 'numeric' });
-}
-
 
 const ICONS = {
-  star: `<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
-    <path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/>
-  </svg>`,
-  fork: `<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
-    <path d="M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z"/>
-  </svg>`,
-  eye: `<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor">
-    <path d="M8 2c1.981 0 3.671.992 4.933 2.078 1.27 1.091 2.187 2.345 2.637 3.023a1.62 1.62 0 0 1 0 1.798c-.45.678-1.367 1.932-2.637 3.023C11.67 13.008 9.981 14 8 14c-1.981 0-3.671-.992-4.933-2.078C1.797 10.83.88 9.576.43 8.898a1.62 1.62 0 0 1 0-1.798c.45-.677 1.367-1.931 2.637-3.022C4.33 2.992 6.019 2 8 2ZM1.679 7.932a.12.12 0 0 0 0 .136c.411.622 1.241 1.75 2.366 2.717C5.176 11.758 6.527 12.5 8 12.5c1.473 0 2.825-.742 3.955-1.715 1.124-.967 1.954-2.096 2.366-2.717a.12.12 0 0 0 0-.136c-.412-.621-1.242-1.75-2.366-2.717C10.824 4.242 9.473 3.5 8 3.5c-1.473 0-2.825.742-3.955 1.715-1.124.967-1.954 2.096-2.366 2.717ZM8 10a2 2 0 1 1-.001-3.999A2 2 0 0 1 8 10Z"/>
-  </svg>`,
+  star: '<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.751.751 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"/></svg>',
+  fork: '<svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M5 5.372v.878c0 .414.336.75.75.75h4.5a.75.75 0 0 0 .75-.75v-.878a2.25 2.25 0 1 1 1.5 0v.878a2.25 2.25 0 0 1-2.25 2.25h-1.5v2.128a2.251 2.251 0 1 1-1.5 0V8.5h-1.5A2.25 2.25 0 0 1 3.5 6.25v-.878a2.25 2.25 0 1 1 1.5 0ZM5 3.25a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Zm6.75.75a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-3 8.75a.75.75 0 1 0-1.5 0 .75.75 0 0 0 1.5 0Z"/></svg>',
 };
 
-function createCardShell(project) {
+function formatDate(iso) {
+  if (!iso) return '';
+  return new Date(iso).toLocaleDateString('ar-DZ', { year: 'numeric', month: 'short', day: 'numeric' });
+}
+
+function createCard(article) {
+  const safeId = article.slug.replace(/[^a-zA-Z0-9_-]/g, '-');
   const div = document.createElement('div');
   div.className = 'card';
-  div.id = `card-${project.repo}`;
+  div.id = 'card-' + safeId;
+
+  const tagsHtml = article.tags && article.tags.length
+    ? '<div class="tags">' + article.tags.map(t => '<span class="tag">#' + t + '</span>').join('') + '</div>'
+    : '';
+
+  const ghBtn = article.repo
+    ? '<a class="btn btn-ghost" href="https://github.com/' + article.repo + '" target="_blank" rel="noopener">GitHub</a>'
+    : '';
+
   div.innerHTML = `
     <div class="card-header">
-      <h2>${project.repo}</h2>
+      <h2><a href="${article.articlePath}">${article.title}</a></h2>
     </div>
-    <div class="gh-loading" id="gh-status-${project.repo}">جارٍ تحميل بيانات GitHub…</div>
-    <p id="desc-${project.repo}"></p>
-    <div class="gh-stats" id="stats-${project.repo}" style="display:none"></div>
-    
-    ${project.showContributors ? `<div class="contributors" id="contributors-${project.repo}"></div>` : ''}
-
+    <p id="desc-${safeId}">${article.description || ''}</p>
+    ${tagsHtml}
+    <div class="gh-stats" id="stats-${safeId}" style="display:none"></div>
+    ${article.showContributors && article.repo ? '<div class="contributors" id="contributors-' + safeId + '"></div>' : ''}
     <div class="card-footer">
-      <span class="updated" id="updated-${project.repo}"></span>
+      <span class="updated" id="updated-${safeId}">${article.date ? 'تاريخ النشر: ' + formatDate(article.date) : ''}</span>
       <div class="card-actions">
-        <a class="btn btn-ghost" href="https://github.com/${GITHUB_USER}/${project.repo}" target="_blank">GitHub</a>
-        <a class="btn btn-primary" href="${project.articlePath}">${project.label}</a>
+        ${ghBtn}
+        <a class="btn btn-primary" href="${article.articlePath}">اقرأ المزيد</a>
       </div>
     </div>
   `;
-  return div;
+  return { div, safeId };
 }
-async function fetchContributors(repo) {
-  const url = `https://api.github.com/repos/${GITHUB_USER}/${repo}/contributors`;
-  const res = await fetch(url);
+
+async function fetchRepo(repoFull) {
+  const cacheKey = 'gh-repo-' + repoFull;
+  const cached = localStorage.getItem(cacheKey);
+  if (cached) {
+    const { data, expiry } = JSON.parse(cached);
+    if (Date.now() < expiry) return data;
+  }
+  const res = await fetch('https://api.github.com/repos/' + repoFull);
+  if (!res.ok) throw new Error(res.status);
+  const data = await res.json();
+  localStorage.setItem(cacheKey, JSON.stringify({ data, expiry: Date.now() + 3600000 }));
+  return data;
+}
+
+async function fetchContributors(repoFull) {
+  const res = await fetch('https://api.github.com/repos/' + repoFull + '/contributors');
   if (!res.ok) return [];
   return res.json();
 }
 
-function displayContributors(repo, contributors) {
-  const container = document.getElementById(`contributors-${repo}`);
-  if (!container) return;
-
-  const title = document.createElement('div');
-  title.className = 'contributors-title';
-  title.textContent = 'المساهمون:';
-  container.appendChild(title);
-
-  const list = document.createElement('div');
-  list.className = 'contributors-list';
-
-  contributors.forEach(user => {
-    const userLink = document.createElement('a');
-    userLink.href = user.html_url;
-    userLink.target = '_blank';
-    userLink.className = 'contributor-item';
-    
-    userLink.innerHTML = `
-      <img src="${user.avatar_url}" alt="${user.login}" class="contributor-avatar">
-      <span class="contributor-name">${user.login}</span>
-    `;
-    
-    list.appendChild(userLink);
-  });
-  
-  container.appendChild(list);
-}
-
-function populateCard(project, data) {
-  const status   = document.getElementById(`gh-status-${project.repo}`);
-  const desc     = document.getElementById(`desc-${project.repo}`);
-  const stats    = document.getElementById(`stats-${project.repo}`);
-  const updated  = document.getElementById(`updated-${project.repo}`);
-  const header   = document.querySelector(`#card-${project.repo} .card-header`);
-
-  desc.textContent = data.description || '';
-
-  if (data.language) {
-    const badge = document.createElement('span');
-    badge.className = 'lang-badge';
-    badge.innerHTML = `<span class="lang-dot" style="background:${langColor(data.language)}"></span>${data.language}`;
-    header.appendChild(badge);
-  }
-
-  stats.innerHTML = `
-    <span>${ICONS.star} ${data.stargazers_count.toLocaleString('ar')}</span>
-    <span>${ICONS.fork} ${data.forks_count.toLocaleString('ar')}</span>
-    <!-- <span>${ICONS.eye} ${data.subscribers_count.toLocaleString('ar')}</span> -->
-    ${data.open_issues_count ? `<span>🐛 ${data.open_issues_count}</span>` : ''}
-    ${data.license ? `<span>📄 ${data.license.spdx_id}</span>` : ''}
-  `;
-  stats.style.display = 'flex';
-
-  updated.textContent = `آخر تحديث: ${formatDate(data.pushed_at)}`;
-
-  status.remove();
-}
-
-async function fetchRepo(project) {
-  const cacheKey = `gh-repo-${project.repo}`;
-  const cached = localStorage.getItem(cacheKey);
-  
-  if (cached) {
-    const { data, expiry } = JSON.parse(cached);
-    if (new Date().getTime() < expiry) return data; 
-  }
-
-  const url = `https://api.github.com/repos/${GITHUB_USER}/${project.repo}`;
-  const res = await fetch(url);
-  
-  if (!res.ok) throw new Error(`${res.status}`);
-  
-  const data = await res.json();
-  localStorage.setItem(cacheKey, JSON.stringify({
-    data: data,
-    expiry: new Date().getTime() + 3600000 
-  }));
-  
-  return data;
-}
-async function init() {
+function renderList(filter = '') {
   const container = document.getElementById('projects-container');
+  container.innerHTML = '';
+  const q = filter.trim().toLowerCase();
 
-  for (const project of projects) {
-    const card = createCardShell(project);
-    container.appendChild(card);
+  const filtered = ARTICLES.filter(a => {
+    if (!q) return true;
+    return (
+      a.title.toLowerCase().includes(q) ||
+      (a.description || '').toLowerCase().includes(q) ||
+      (a.tags || []).some(t => t.toLowerCase().includes(q))
+    );
+  });
 
-    fetchRepo(project)
-      .then(data => {
-        populateCard(project, data);
-        if (project.showContributors) {
-          fetchContributors(project.repo).then(users => displayContributors(project.repo, users));
+  if (filtered.length === 0) {
+    container.innerHTML = '<div class="empty-state">لا توجد مقالات مطابقة للبحث.</div>';
+    return;
+  }
+
+  for (const article of filtered) {
+    const { div, safeId } = createCard(article);
+    container.appendChild(div);
+
+    if (article.repo) {
+      fetchRepo(article.repo).then(data => {
+        const header = div.querySelector('.card-header');
+        const stats = document.getElementById('stats-' + safeId);
+        const updated = document.getElementById('updated-' + safeId);
+        const desc = document.getElementById('desc-' + safeId);
+
+        if (!article.description && data.description) desc.textContent = data.description;
+        if (data.language && !header.querySelector('.lang-badge')) {
+          const badge = document.createElement('span');
+          badge.className = 'lang-badge';
+          badge.innerHTML = '<span class="lang-dot" style="background:' + (LANG_COLORS[data.language] || LANG_COLORS.default) + '"></span>' + data.language;
+          header.appendChild(badge);
         }
-      })
-      .catch(err => {
-        const status = document.getElementById(`gh-status-${project.repo}`);
-        if (status) {
-          status.className = 'gh-error';
-          status.textContent = `تعذّر تحميل بيانات GitHub (${err.message})`;
+        stats.innerHTML = `
+          <span>${ICONS.star} ${data.stargazers_count.toLocaleString('ar')}</span>
+          <span>${ICONS.fork} ${data.forks_count.toLocaleString('ar')}</span>
+          ${data.license ? '<span>📄 ' + data.license.spdx_id + '</span>' : ''}
+        `;
+        stats.style.display = 'flex';
+        updated.textContent = 'آخر تحديث: ' + formatDate(data.pushed_at);
+
+        if (article.showContributors) {
+          fetchContributors(article.repo).then(users => {
+            const cEl = document.getElementById('contributors-' + safeId);
+            if (!cEl || !users.length) return;
+            cEl.innerHTML = '<div class="contributors-title">المساهمون:</div><div class="contributors-list">' +
+              users.map(u => `<a href="${u.html_url}" target="_blank" rel="noopener" class="contributor-item"><img src="${u.avatar_url}" alt="${u.login}" class="contributor-avatar"><span>${u.login}</span></a>`).join('') +
+              '</div>';
+          });
         }
-      });
+      }).catch(() => {});
+    }
   }
 }
-init();
-</script>
 
-<script>
-  if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('/sw.js');
-  }
+document.getElementById('wiki-search').addEventListener('input', (e) => renderList(e.target.value));
+renderList();
 </script>
 <script src="https://cdn.jsdelivr.net/npm/fork-corner/dist/fork-corner.min.js" defer></script>
 </body>
